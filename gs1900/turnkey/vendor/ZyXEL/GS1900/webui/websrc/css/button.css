@@ -1,0 +1,23 @@
+@charset "utf-8";
+/* CSS Document */
+#all{width:800px;height:500px;	margin:0 auto;}
+#portlist{position:relative;width:220px;height:450px;float:left; -moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px; filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#dad9db', endColorstr = '#fff6f5');
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr = '#dad9db', endColorstr = '#fff6f5')";
+background-image: -moz-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -ms-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -o-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -webkit-gradient(linear, center top, center bottom, from(#dad9db), to(#fff6f5));
+background-image: -webkit-linear-gradient(top, #dad9db, #fff6f5);background-image: linear-gradient(top, #dad9db, #fff6f5);-moz-background-clip: padding;
+-webkit-background-clip: padding-box;background-clip: padding-box;}
+#portbutton{width:520px;height:500px;float:left;margin-left:20px;
+}
+.porta{position:relative;display:block;width:30px;height:26px;background-image:url(/admin/images/portbg.jpg);float:left;margin:3px;font-size:20px;font-weight:bold;margin-bottom:10px; cursor:pointer;}
+.porta span{padding-top: 25px;text-align: center;
+font-size: 9px;-webkit-transform: scale(0.75);
+display: inline-block;color: #000;margin-bottom: 20px;
+position: relative;margin-top: 2px;text-align: center; }
+.portab{position:relative;display:block;width:30px;height:26px;background-image:url(/admin/images/portbg.jpg);float:left;margin:3px;font-size:20px;font-weight:bold;color:#F00;}
+.portbuttonclass{position:relative;border:1px solid #666;width:80px;height:180px;float:left;margin:20px;-moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px;}
+.overclass{border:1px dotted #C00;}
+.portbuttonclass span.word{ display:block;width:75px; font-weight:bold; border-bottom:1px dotted #cccccc;background-color:#999999;color:#ffffff;font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";padding-left:5px;}
+.portbuttonclass .porta span{position:absolute;top:0px; left:-3px;}

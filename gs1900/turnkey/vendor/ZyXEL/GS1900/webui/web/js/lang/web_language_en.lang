@@ -1,0 +1,41 @@
+
+/* System */
+var SYS_TITLE_INFOMATION            = "System Information";
+var SYS_FILED_SYS_NMAE              = "System Name";
+
+var SYS_TITLE_MULTIPLE_LANG         = "Multiple Language";
+var SYS_FILED_SELECT_LANGUAGE       = "Selected Language";
+var SYS_FILED_LANGUAGE_DEL          = "Delete Language";
+var SYS_FILED_LANGUAGE              = "Language";
+var SYS_FILED_LANG_EN               = "English";
+var SYS_FILED_LANG_TW               = "\u7e41\u9ad4\u4e2d\u6587";
+var SYS_FILED_LANG_CN               = "\u7b80\u4f53\u4e2d\u6587";
+
+var SYS_FILED_USERNAME              = "Username";
+var SYS_FILED_PASSWORD              = "Password";
+
+var MENU_BAR_SAVE                   = "SAVE";
+var MENU_BAR_SAVE_TO_FLASH          = "Save Configurations to FLASH";
+var MENU_BAR_SAVE_REST_DFL          = "Restore to Defaults";
+var MENU_BAR_LOGOUT                 = "LOGOUT";
+var MENU_BAR_REBOOT                 = "REBOOT";
+var MENU_BAR_REFRESH                = "REFRESH";
+var MENU_BAR_DEBUG                  = "DEBUG";
+
+var MENU_LEFT_MAINTENANCE           = "Maintenance";
+var MENU_LEFT_MULTIPLE_LANG         = SYS_TITLE_MULTIPLE_LANG;
+
+var COMMON_BUTTON_APPLY             = "  Apply  ";
+var COMMON_BUTTON_OK                = "  OK  ";
+var COMMON_BUTTON_CANCEL            = "  Cancel  ";
+
+var DIALOG_TITLE_COMFIRM            = "Confirm";
+var DIALOG_TITLE_ERROR              = "System Error";
+var DIALOG_ERROR_STR                = "Error String";
+var DIALOG_ERROR_IDX                = "Error ID";
+var DIALOG_LOGOUT                   = "Are you sure to logout ?";
+var DIALOG_REBOOT                   = "Success!! Do you want to reboot now ?";
+var DIALOG_USE_NEW_LANG             = "Do you want to switch to this language now ?";
+
+var INFO_MULTI_LANG_UP_OK           = "Upgrade Language File Success";
+

@@ -1,0 +1,100 @@
+/* ====== Menu Frame Style ====== */
+body#menutree {
+  margin-top:5px;
+  margin-bottom:5px;
+  margin-left:5px;
+  margin-right:5px;
+  background-color:#EEFCFC;
+  overflow-x:hidden;
+  overflow-y:auto;
+  font-family: Arial;
+  letter-spacing:.45pt;
+}
+
+/* ====== Main Frame Style ====== */
+body {
+  margin-top:10px;
+  margin-bottom:10px;
+  margin-left:20px;
+  margin-right:20px;
+  background-color:#FFFFFF;
+  font-family: Arial;
+  font-size:12px;
+  letter-spacing:.45pt;
+}
+body#status {
+    background-color: #003B91;
+    color: #ffffff;
+}
+p#reason {
+    font-family: Tahoma, Arial, Helvetica, Sans-serif;
+    font-weight: bold;
+    font-size: 22pt;
+}
+
+table.rowstyle {
+  border-collapse:collapse;
+  width:65%;
+  border-style:solid;
+  border-color:#211FBD;
+  border-width:5px 0px 5px 0px;
+}
+table.rowstyle th {
+  padding:5px;
+  background-color: #99CCFF; 
+  text-align:center;
+  font-size:14px;
+  border-style:solid;
+  border-width:1px;
+}
+table.rowstyle td {
+  padding:5px;
+  font-size:12px;
+  border-style:solid;
+  border-width:1px;
+}
+
+table.colstyle {
+  border-collapse:collapse;
+  border-style:solid;
+  border-color:#211FBD;
+  border-width:5px 0px 5px 0px;
+}
+table.colstyle th {
+  padding:5px;
+  background-color: #99CCFF; 
+  text-align:center;
+  font-size:14px;
+  border-style:solid;
+  border-width:1px;
+}
+table.colstyle td {
+  padding:5px;
+  font-size:12px;
+  border-style:solid;
+  border-width:1px;
+}
+
+th.pagetitle {
+  font-size:18px;
+  background:#DDDDDD;
+}
+
+div.title {
+  color:blue;
+  font-size:16px;
+  font-weight:bold;
+}
+
+div.help {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size:16px;
+  font-weight:bold;
+}
+
+p { margin:5px 0; padding:0 }
+
+.submit {font-size: 8px;padding: 3px 6px 3px 6px;}
+.button {font-size: 6px;padding: 0px 5px 0px 5px;}

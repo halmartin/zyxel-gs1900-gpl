@@ -1,0 +1,153 @@
+#!/bin/sh
+
+#
+# create essential directory
+#
+mkdir /var/empty
+mkdir /dev/pts
+
+#
+# mount process
+#
+mountfs
+
+#
+# TCP keepalive settings
+#
+echo 300 > /proc/sys/net/ipv4/tcp_keepalive_time
+echo 10 > /proc/sys/net/ipv4/tcp_keepalive_intvl
+echo 6 > /proc/sys/net/ipv4/tcp_keepalive_probes
+
+echo 0 > /proc/sys/net/ipv4/tcp_timestamps
+
+# VSZA-117 CVE-2019-11478
+echo 0 > /proc/sys/net/ipv4/tcp_sack
+
+#
+# insert kernel module if exist
+# default path is /lib/modules/2.6.19/kernel
+#
+if test -d "/lib/modules/2.6.19/kernel"; then
+	cd /lib/modules/2.6.19/kernel
+fi
+
+if test -f "drivers/net/switch/rtcore/rtcore.ko"; then
+	insmod drivers/net/switch/rtcore/rtcore.ko
+fi
+
+if test -f "drivers/net/switch/rtk/rtk.ko"; then
+	insmod drivers/net/switch/rtk/rtk.ko
+fi
+
+if test -f "drivers/net/switch/board/board_conf.ko"; then
+	insmod drivers/net/switch/board/board_conf.ko
+fi
+
+if test -f "drivers/net/switch/ski/eth/eth.ko"; then
+       insmod drivers/net/switch/ski/eth/eth.ko
+fi
+
+if test -f "net/switch/rtdrv/rtdrv.ko"; then
+	insmod net/switch/rtdrv/rtdrv.ko
+fi
+
+if test -f "drivers/net/switch/ksi/ksi.ko"; then
+        insmod drivers/net/switch/ksi/ksi.ko
+fi
+
+if test -f "drivers/net/switch/ski/ski.ko"; then
+	if test -f "/mnt/ski_param"; then
+		insmod drivers/net/switch/ski/ski.ko `cat /mnt/ski_param`
+	else
+		insmod drivers/net/switch/ski/ski.ko
+	fi
+fi
+
+if test -f "net/switch/net/core/vlan/vlan.ko"; then
+	insmod net/switch/net/core/vlan/vlan.ko
+fi
+
+if test -f "drivers/net/switch/board/board.ko"; then
+	insmod drivers/net/switch/board/board.ko
+fi
+
+if test -f "net/switch/proto/l2g.ko"; then
+	insmod net/switch/proto/l2g.ko
+fi
+
+if test -f "drivers/net/switch/ski/ext/kal/kal.ko"; then
+        insmod drivers/net/switch/ski/ext/kal/kal.ko
+fi
+
+if test -f "net/switch/proto/stp/l2g_stp.ko"; then
+	insmod net/switch/proto/stp/l2g_stp.ko
+fi
+
+if test -f "net/switch/proto/lacp/l2g_lacp.ko"; then
+	insmod net/switch/proto/lacp/l2g_lacp.ko
+fi
+
+if test -f "net/switch/proto/igmp/l2g_igmp.ko"; then
+	insmod net/switch/proto/igmp/l2g_igmp.ko
+fi
+
+if test -f "net/switch/proto/dot1x/l2g_dot1x.ko"; then
+	insmod net/switch/proto/dot1x/l2g_dot1x.ko
+fi
+
+if test -f "net/switch/proto/voice_vlan/l2g_voice_vlan.ko"; then
+        insmod net/switch/proto/voice_vlan/l2g_voice_vlan.ko
+fi
+
+if test -f "net/switch/proto/lldp/l2g_lldp.ko"; then
+	insmod net/switch/proto/lldp/l2g_lldp.ko
+fi
+
+if test -f "drivers/net/switch/ski/custom/custom.ko"; then
+        insmod drivers/net/switch/ski/custom/custom.ko
+fi
+
+echo 5 > /proc/sys/kernel/printk
+
+cd /
+
+#
+# network interface configuration
+#
+ifconfig lo 127.0.0.1
+route add -net 127.0.0.0 netmask 255.255.255.0 lo
+ifconfig eth0 192.168.1.254
+
+#
+# start application
+#
+
+initd
+inetd &
+polld &
+timed &
+
+if test -f "/bin/macr"; then
+	macr &
+fi
+if test -f "/bin/ksid"; then
+	ksid &
+fi
+
+if test -f "/modsqfs.img"; then
+	umount /modsqfs
+	rm -f /modsqfs.img
+else
+	rm -rf /lib/modules
+fi
+
+#if test -f "/bin/zon"; then
+#	zon &
+#fi
+
+if test -f "/bin/cli"; then
+	if test -f "/bin/login"; then
+		ln -s /bin/cli /bin/login
+	fi
+fi
+

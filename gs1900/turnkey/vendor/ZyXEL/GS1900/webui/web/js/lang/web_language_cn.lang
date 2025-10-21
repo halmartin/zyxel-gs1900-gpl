@@ -1,0 +1,40 @@
+
+/* System */
+var SYS_TITLE_INFOMATION            = "系统资讯";
+var SYS_FILED_SYS_NMAE              = "系统名称";
+
+var SYS_TITLE_MULTIPLE_LANG         = "多国语言";
+var SYS_FILED_SELECT_LANGUAGE       = "选择语言";
+var SYS_FILED_LANGUAGE_DEL          = "删除语言";
+var SYS_FILED_LANGUAGE              = "语言";
+var SYS_FILED_LANG_EN               = "English";
+var SYS_FILED_LANG_TW               = "繁体中文";
+var SYS_FILED_LANG_CN               = "简体中文";
+
+var SYS_FILED_USERNAME              = "使用者";
+var SYS_FILED_PASSWORD              = "密码";
+
+var MENU_BAR_SAVE                   = "储存";
+var MENU_BAR_SAVE_TO_FLASH          = "储存设定档";
+var MENU_BAR_SAVE_REST_DFL          = "恢复预设值";
+var MENU_BAR_LOGOUT                 = "登出";
+var MENU_BAR_REBOOT                 = "重开机";
+var MENU_BAR_REFRESH                = "重新整理";
+var MENU_BAR_DEBUG                  = "除错";
+
+var MENU_LEFT_MAINTENANCE           = "维护";
+var MENU_LEFT_MULTIPLE_LANG         = SYS_TITLE_MULTIPLE_LANG;
+
+var COMMON_BUTTON_APPLY             = "  套用  ";
+var COMMON_BUTTON_OK                = "  确认  ";
+var COMMON_BUTTON_CANCEL            = "  取消  ";
+
+var DIALOG_TITLE_COMFIRM            = "确认";
+var DIALOG_TITLE_ERROR              = "系统错误"
+var DIALOG_ERROR_STR                = "错误讯息"
+var DIALOG_ERROR_IDX                = "错误代号"
+var DIALOG_LOGOUT                   = "确定要登出吗?";
+var DIALOG_REBOOT                   = "成功!! 需要重开机吗?";
+var DIALOG_USE_NEW_LANG             = "要切换到新上传的语言吗?";
+
+var INFO_MULTI_LANG_UP_OK           = "上传语言档案成功";

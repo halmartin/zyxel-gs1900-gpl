@@ -1,0 +1,44 @@
+#
+# Directory
+#
+dir /dev 0755 0 0
+dir /bin 0755 0 0
+dir /sbin 0755 0 0
+dir /usr 0755 0 0
+dir /usr/bin 0755 0 0
+dir /usr/sbin 0755 0 0
+dir /root 0755 0 0
+dir /etc 0755 0 0
+dir /etc/init.d 0755 0 0
+dir /proc 0755 0 0
+dir /lib 0755 0 0
+
+#
+# Nodes
+#
+nod /dev/console 0644 0 0 c 5 1
+nod /dev/ttyS0 0644 0 0 c 4 64
+
+#
+# Files
+#
+file /bin/model2 ./usr/ramfs/bin/model2 0755    0 0
+file /bin/busybox ./usr/ramfs/bin/busybox 0755    0 0
+file /etc/init.d/rcS ./usr/ramfs/etc/init.d/rcS 0744    0 0
+file /etc/inittab ./usr/ramfs/etc/inittab 0644    0 0
+file /lib/ld-uClibc-0.9.28.so ./usr/ramfs/lib/ld-uClibc-0.9.28.so 0755    0 0
+file /lib/libuClibc-0.9.28.so ./usr/ramfs/lib/libuClibc-0.9.28.so 0755    0 0
+file /lib/libgcc_s.so.1 ./usr/ramfs/lib/libgcc_s.so.1 0755    0 0
+file /lib/libcrypt-0.9.28.so ./usr/ramfs/lib/libcrypt-0.9.28.so 0755    0 0
+
+#
+# Symbolic Links
+#
+slink /init /bin/busybox 0777 0 0
+slink /bin/sh /bin/busybox 0777 0 0
+slink /bin/mount /bin/busybox 0777 0 0
+slink /lib/ld-linux.so.2 /lib/ld-uClibc-0.9.28.so 0777 0 0
+slink /lib/ld-uClibc.so.0 /lib/ld-uClibc-0.9.28.so 0777 0 0
+slink /lib/libc.so.0 /lib/libuClibc-0.9.28.so 0777 0 0
+slink /lib/libgcc_s.so /lib/libgcc_s.so.1 0777 0 0
+slink /lib/libcrypt.so.0 /lib/libcrypt-0.9.28.so 0777 0 0

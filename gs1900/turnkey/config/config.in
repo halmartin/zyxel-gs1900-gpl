@@ -1,0 +1,384 @@
+#############################################################################
+#
+# NOTE : it is fairly important that changes to this file consider their
+#        effect on other platforms and default setups.  If you can, only
+#        add to the file,  changing the name of a variable will break
+#        many configurations.
+#
+#        www.snapgear.com
+#
+#############################################################################
+
+mainmenu_name "System Software Configuration"
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'Chip Selection'
+
+bool 'RTL8380' CONFIG_SYS_RTL8380
+bool 'RTL8390' CONFIG_SYS_RTL8390
+
+endmenu
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'Operating System'
+
+choice 'Select OS Kernel' "Linux CONFIG_SYS_KERNEL_LINUX" Linux
+bool 'Compressed File System Support' CONFIG_SYS_KERNEL_LINUX_COMPRESSED_FS n
+bool 'Loadable Module Support' CONFIG_SYS_KERNEL_LINUX_MODULE_LOADABLE y
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'Switch Feature'
+
+comment 'Convergence'
+bool '  Management ACL' CONFIG_SYS_MGMT_ACL n
+bool '  Task Scheduler' CONFIG_SYS_TASK_SCHED n
+
+comment 'Layer 2 Switching'
+bool '  Bandwidth Control' CONFIG_SYS_BW_CTRL n
+bool '  EEE' CONFIG_SYS_EEE n
+bool '  Jumbo Frame' CONFIG_SYS_JUMBO_FRAME n
+bool '  Port Configuration' CONFIG_SYS_PORT_CONF n
+if [ "$CONFIG_SYS_PORT_CONF" = "y" ]; then
+	bool '    Port Description' CONFIG_SYS_PORT_DESCRIPTION n
+	bool '    Port Error Disabled' CONFIG_SYS_PORT_ERR_DISABLED n
+fi
+bool '  Port Mirroring' CONFIG_SYS_MIRROR n
+bool '  VLAN' CONFIG_SYS_VLAN n
+if [ "$CONFIG_SYS_VLAN" = "y" ]; then
+        bool '    VLAN Port Mode ' CONFIG_SYS_VLAN_PORT_MODE y
+	bool '    Port VLAN Trunking' CONFIG_SYS_PORT_VLAN_TRUNKING n
+fi
+
+comment 'Security'
+bool '  AAA' CONFIG_SYS_AAA n
+bool '  CPU Queue Utilization' CONFIG_SYS_CPU_QUEUE_UTILIZATION n
+bool '  Defence Engine' CONFIG_SYS_DEFENCE_ENGINE n
+bool '  DoS Protection: Denial of Service' CONFIG_SYS_DOS_PROTECTION n
+bool '  Management VLAN' CONFIG_SYS_MANAGEMENT_VLAN n
+bool '  Port Security' CONFIG_SYS_PORT_SECURITY n
+bool '  Protected Port' CONFIG_SYS_PORT_ISOLATION n
+bool '  STP BPDU Filter' CONFIG_SYS_STP_BPDU_FILTER n
+bool '  STP BPDU Guard' CONFIG_SYS_STP_BPDU_GUARD n
+bool '  Storm Control' CONFIG_SYS_STORM_CTRL n
+
+comment 'Diagnostics'
+bool '  Cable Diagnostic' CONFIG_SYS_CABLE_DIAG n
+bool '  Ping Test' CONFIG_SYS_PING_TEST n
+bool '  Trace Route' CONFIG_SYS_TRACE_ROUTE n
+bool '  Tech Support' CONFIG_SYS_TECH_SUPPORT n
+bool '  Event Logging' CONFIG_SYS_EVENT_LOGGING n
+if [ "$CONFIG_SYS_EVENT_LOGGING" = "y" ]; then
+	bool '    Enable Syslog' CONFIG_SYS_SYSLOG n
+	if [ "$CONFIG_SYS_SYSLOG" = "y" ]; then
+		choice '     RAM Log Size' " 4K     CONFIG_USER_SYSLOG_RAM_SIZE_4K	\
+					     16K    CONFIG_USER_SYSLOG_RAM_SIZE_16K 	\
+                                             64K    CONFIG_USER_SYSLOG_RAM_SIZE_64K	\
+					     256K   CONFIG_USER_SYSLOG_RAM_SIZE_256K    \
+                                             512K   CONFIG_USER_SYSLOG_RAM_SIZE_512K
+                            		   " 256K
+		choice '     FLASH Log Size' " 4K   CONFIG_USER_SYSLOG_FLASH_SIZE_4K    \
+                                             16K    CONFIG_USER_SYSLOG_FLASH_SIZE_16K   \
+                                             64K    CONFIG_USER_SYSLOG_FLASH_SIZE_64K   \
+                                             256K   CONFIG_USER_SYSLOG_FLASH_SIZE_256K  \
+                                             512K   CONFIG_USER_SYSLOG_FLASH_SIZE_512K
+                                           " 256K
+	fi
+fi
+
+if [ "$CONFIG_USER_SYSLOG_RAM_SIZE_4K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_RAM_SIZE 12
+elif [ "$CONFIG_USER_SYSLOG_RAM_SIZE_16K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_RAM_SIZE 14
+elif [ "$CONFIG_USER_SYSLOG_RAM_SIZE_64K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_RAM_SIZE 16
+elif [ "$CONFIG_USER_SYSLOG_RAM_SIZE_256K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_RAM_SIZE 18
+elif [ "$CONFIG_USER_SYSLOG_RAM_SIZE_512K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_RAM_SIZE 19
+fi
+
+if [ "$CONFIG_USER_SYSLOG_FLASH_SIZE_4K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_FLSAH_SIZE 12
+elif [ "$CONFIG_USER_SYSLOG_FLASH_SIZE_16K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_FLASH_SIZE 14
+elif [ "$CONFIG_USER_SYSLOG_FLASH_SIZE_64K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_FLASH_SIZE 16
+elif [ "$CONFIG_USER_SYSLOG_FLASH_SIZE_256K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_FLASH_SIZE 18
+elif [ "$CONFIG_USER_SYSLOG_FLASH_SIZE_512K" = "y" ]; then
+        define_int CONFIG_USER_SYSLOG_FLASH_SIZE 19
+fi
+
+bool 'Test Program' CONFIG_SYS_TEST_PROGRAM y
+
+comment 'Connectivity'
+bool '  IPv6 Support' CONFIG_SYS_IPV6 n
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'Switch Network Protocol'
+
+tristate 'Layer-2 Glue Driver' CONFIG_SYS_PROTO_L2G m
+
+if [ "$CONFIG_SYS_PROTO_L2G" = "m" ]; then
+	tristate '  802.1X' CONFIG_SYS_PROTO_DOT1X n
+	if [ "$CONFIG_SYS_PROTO_DOT1X" = "m" ]; then
+		bool '    Guest VLAN' CONFIG_SYS_SOFTWARE_GUEST_VLAN n
+	fi
+	tristate '  IGMP Snooping' CONFIG_SYS_PROTO_IGMP_SNOOPING n
+	if [ "$CONFIG_SYS_PROTO_IGMP_SNOOPING" = "m" ]; then
+		bool '    IGMP Querier' CONFIG_SYS_PROTO_IGMP_SNOOPING_QUERIER n
+		choice ' Select IGMPv3 Mode' " NONE CONFIG_SYS_PROTO_IGMPV3_NONE  \
+			     		       BISS CONFIG_SYS_PROTO_IGMPV3_BASIC \
+			     		       FISS CONFIG_SYS_PROTO_IGMPV3_FULL  \
+			     		     " NONE
+		bool '    IGMP Filtering' CONFIG_SYS_PROTO_IGMP_FILTERING n
+		bool '    IGMP Throttling' CONFIG_SYS_PROTO_IGMP_THROTTLING n
+	fi
+	tristate '  LACP' CONFIG_SYS_PROTO_LACP n
+	tristate '  LLDP' CONFIG_SYS_PROTO_LLDP n
+	if [ "$CONFIG_SYS_PROTO_LLDP" = "m" ]; then
+                bool '    LLDP-MED' CONFIG_SYS_PROTO_LLDP_MED n
+        fi
+	tristate '  STP/RSTP/MSTP' CONFIG_SYS_PROTO_STP n
+	tristate '  Voice VLAN' CONFIG_SYS_PROTO_VOICEVLAN n
+        tristate '  Loop Dection Protocol' CONFIG_SYS_PROTO_RLDP n
+fi
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'Switch User Interface'
+
+bool 'Command Line Interface' CONFIG_SYS_UI_CLI n
+if [ "$CONFIG_SYS_UI_CLI" = "y" ]; then
+	int '  Session Number Support' CONFIG_SYS_UI_CLI_SESSION 2
+	bool '  Session Timeout' CONFIG_SYS_UI_CLI_SESSION_TIMEOUT n
+	bool '  Password Retry Threshold and Silent Time' CONFIG_SYS_UI_CLI_PASSRETRY_SILENT n
+	bool '  Custom Command Support' CONFIG_SYS_UI_CLI_CUSTOM n
+fi
+
+bool 'SNMP Management Interface' CONFIG_SYS_UI_SNMP n
+if [ "$CONFIG_SYS_UI_SNMP" = "y" ]; then
+	bool '  SNMPv3' CONFIG_SYS_SNMPV3 n
+	bool '  RFC1213: MIB II' CONFIG_SYS_MIB_INTERFACE n
+	bool '  RFC1493: Bridge MIB' CONFIG_SYS_MIB_BRIDGE n
+	bool '  RFC2819: RMON Groups 1,2,3 and 9' CONFIG_SYS_MIB_RMON n
+	bool '  RFC2863: The Interfaces Group MIB' CONFIG_SYS_MIB_INTERFACE_GROUP n
+	bool '  RFC3635: Ethernet-Like MIB' CONFIG_SYS_MIB_ETHERLIKE n
+	bool '  Private MIB' CONFIG_PRIVATE_MIB n
+fi
+
+bool 'Web Management Interface' CONFIG_SYS_UI_WEB n
+if [ "$CONFIG_SYS_UI_WEB" = "y" ]; then
+	bool '  Bandwidth Utilization' CONFIG_SYS_BW_UTILIZATION n
+	bool '  Firmware Upgrade Support' CONFIG_SYS_HTTP_UPGRADE n
+	bool '  Help Page' CONFIG_SYS_UI_WEB_HELP n
+	bool '  Login Page' CONFIG_SYS_UI_WEB_LOGIN_PAGE n
+	bool '  Session Timeout' CONFIG_SYS_UI_WEB_SESSION_TIMEOUT n
+fi
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'System Board Setting'
+
+source config.board.in
+
+bool 'Button' CONFIG_SYS_BUTTON n
+if [ "$CONFIG_SYS_BUTTON" = "y" ]; then
+	if [ "$CONFIG_SYS_BUTTON_RESET" = "y" ]; then
+		choice 'Reset Mode' " Interrupt CONFIG_SYS_BUTTON_RESET_INTERRUPT \
+				      Polling CONFIG_SYS_BUTTON_RESET_POLLING \
+				    " Polling
+	fi
+	bool '  Reset Button' CONFIG_SYS_BUTTON_RESET n
+fi
+
+bool 'Fiber' CONFIG_SYS_FIBER y
+if [ "$CONFIG_SYS_FIBER" = "y" ]; then
+	if [ "$CONFIG_SYS_FIBER_PREFERENCE" = "y" ]; then
+		choice 'Detection Mode' " Interrupt CONFIG_SYS_FIBER_PREFERENCE_INTERRUPT \
+				          Polling CONFIG_SYS_FIBER_PREFERENCE_POLLING \
+			                " Polling
+	fi
+	bool '  Fiber Preference' CONFIG_SYS_FIBER_PREFERENCE n
+	bool '  Fiber TxDisable' CONFIG_SYS_FIBER_TXDISABLE n
+	bool '  Fiber Module Status' CONFIG_SYS_OPTICALMOD_STATUS n
+fi
+
+bool 'LED' CONFIG_SYS_LED y
+bool 'Reset' CONFIG_SYS_RESET y
+bool 'Watchdog' CONFIG_SYS_WATCHDOG y
+
+bool 'Power Over Ethernet' CONFIG_SYS_POE n
+if [ "$CONFIG_SYS_POE" = "y" ]; then
+	bool '  PoE Status Shadow' CONFIG_SYS_POE_STATUS_SHADOW n
+	bool '  Custom' CONFIG_SYS_POE_CUSTOM n
+    if [ "$CONFIG_SYS_TASK_SCHED" = "y" ]; then
+        bool '  Time-based PoE' CONFIG_SYS_POE_SCHED y
+    fi
+	if [ "$CONFIG_SYS_POE_CUSTOM" = "n" ]; then
+		bool '  Broadcom' CONFIG_SYS_POE_BROADCOM n
+		if [ "$CONFIG_SYS_POE_BROADCOM" = "y" ]; then
+			bool '    BCM59111' CONFIG_SYS_POE_BROADCOM_BCM59111 y
+			bool '    BCM59121' CONFIG_SYS_POE_BROADCOM_BCM59121 y
+                        bool '    BCM59011' CONFIG_SYS_POE_BROADCOM_BCM59011 y
+		fi
+		bool '  Realtek' CONFIG_SYS_POE_REALTEK n
+        if [ "$CONFIG_SYS_POE_REALTEK" = "y" ]; then
+            bool '    RTL8238B' CONFIG_SYS_POE_REALTEK_RTL8238B y
+        fi
+		bool '  Check PSE Chip ID' CONFIG_SYS_POE_CHECK_CHIP_ID n
+		if [ "$CONFIG_SYS_POE_CHECK_CHIP_ID" = "y" ]; then
+			bool '    Support PSE FW Upgrade' CONFIG_SYS_POE_FW_UPGRADE n
+		fi
+	fi
+fi
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'System Management'
+
+comment 'System Configuration Manager'
+	bool '  Auto Configuration' CONFIG_SYS_AUTO_CONFIGURATION n
+	bool '  Backup and Recovery Support' CONFIG_SYS_BACKUP_CONFIGURATION n
+	bool '	User-Default Consistency Check' CONFIG_SYS_USER_DEFAULT_CONSISTENCY_CHECK n
+
+comment 'System Firmware Manager'
+	bool '  Dual Images' CONFIG_SYS_DUAL_IMAGE n
+	bool '  Signature Check' CONFIG_SYS_FW_SIGNATURE_CHECK n
+	bool '  Upgrade Memory Check' CONFIG_SYS_FW_UPGRADE_CHECKMEM n
+	bool '  Upgrade Memory Reserve' CONFIG_SYS_FW_UPGRADE_SAVEMEM n
+	if [ "$CONFIG_SYS_FW_UPGRADE_SAVEMEM" = "y" -o "$CONFIG_SYS_FW_UPGRADE_CHECKMEM" = "y" ]; then
+		int ' KB Memory Size' CONFIG_SYS_FW_UPGRADE_SAVEMEM_SIZE 5120
+	fi
+
+comment 'System Reboot Manager'
+        bool '  Configuration Upgrade' CONFIG_SYS_AUTOREBOOT_CONFIG n
+        bool '  Firmware Upgrade' CONFIG_SYS_AUTOREBOOT_IMAGE n
+        bool '  Factory Default Restore' CONFIG_SYS_AUTOREBOOT_DEFAULT n
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'System Software Application'
+
+bool 'System Software Application' CONFIG_SYS_APP y
+
+if [ "$CONFIG_SYS_APP" = "y" ]; then
+	bool '  dhcp6c: DHCPv6 Client' CONFIG_SYS_APP_DHCP6C n
+	bool '  dhcpc: DHCP Client' CONFIG_SYS_APP_DHCPC n
+	bool '  dns client: DNS Client' CONFIG_SYS_APP_DNS n
+	bool '  httpd: Web Server' CONFIG_SYS_APP_HTTPD n
+	if [ "$CONFIG_SYS_LIB_SSL" = "y" ]; then
+		bool '    https support' CONFIG_USER_BOA_WITH_SSL n
+	fi
+
+	bool '  inetd: Network Daemon' CONFIG_SYS_APP_INETD n
+	bool '  initd: Switch Init Daemon' CONFIG_SYS_APP_INITD n
+	bool '  ksid: Kernal System Interface Daemon' CONFIG_SYS_APP_KSID n
+	bool '  msntp: SNTP Utility' CONFIG_SYS_APP_MSNTP n
+	bool '  openssl: SSL Cryptography Toolkit' CONFIG_SYS_APP_OPENSSL n
+	bool '  polld: Switch Poll Daemon' CONFIG_SYS_APP_POLLD n
+
+	bool '  ssh: Secure Shell' CONFIG_SYS_APP_SSH n
+	if [ "$CONFIG_SYS_APP_SSH" = "y" ]; then
+		bool '    scp' CONFIG_USER_SSH_SCP n
+		bool '    sftp client' CONFIG_USER_SSH_SFTP n
+		bool '    sftp server' CONFIG_USER_SSH_SFTPD n
+		bool '    ssh client' CONFIG_USER_SSH_SSH n
+		bool '    ssh server' CONFIG_USER_SSH_SSHD n
+		bool '    ssh keygen' CONFIG_USER_SSH_SSHKEYGEN n
+	fi
+
+	bool '  telnetd: Telnet Daemon' CONFIG_SYS_APP_TELNETD n
+	if [ "$CONFIG_SYS_APP_TELNETD" = "y" ]; then
+		define_bool CONFIG_USER_TELNETD_DOES_NOT_USE_OPENPTY y
+	fi
+
+	bool '  strace: Strace Debugging Tool' CONFIG_SYS_APP_STRACE n
+fi
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'System Software Library'
+
+bool 'System Software Library' CONFIG_SYS_LIB y
+
+if [ "$CONFIG_SYS_LIB" = "y" ]; then
+	bool '  libcfg: System Configurtion Library' CONFIG_SYS_LIB_CFG n
+	bool '  libcmd: System Command Engine Library' CONFIG_SYS_LIB_CMD n
+	bool '  libcustom: Custom Define Library' CONFIG_SYS_LIB_CUSTOM n
+	bool '  libfds: System Factory Default State Library' CONFIG_SYS_LIB_FDS n
+	bool '  libgcc: GCC Low-level Runtime Library' CONFIG_SYS_LIB_GCC n
+	bool '  libglue: System Kernel Glue Library' CONFIG_SYS_LIB_GLUE n
+	bool '  libncurses: GNU Ncurses Library' CONFIG_SYS_LIB_NCURSES n
+	bool '  libradius: RADIUS Protocol Library' CONFIG_SYS_LIB_RADIUS n
+	bool '  libreadline: GNU Readline Library' CONFIG_SYS_LIB_READLINE n
+	bool '  libsal: System Abstraction Layer Library' CONFIG_SYS_LIB_SAL n
+	bool '  libssl: SSL Library' CONFIG_SYS_LIB_SSL n
+	bool '  libtacplus: TACACS+ Protocol Library' CONFIG_SYS_LIB_TACPLUS n
+	bool '  libvty: CLI VTY Library' CONFIG_SYS_LIB_VTY n
+fi
+
+endmenu
+
+#############################################################################
+
+mainmenu_option next_comment
+
+comment 'System Software Platform'
+
+choice 'Select Build Type' " DEVEL CONFIG_SYS_BUILD_DEVEL     \
+		             RELEASE CONFIG_SYS_BUILD_RELEASE \
+			   " RELEASE
+bool 'Debug Shell' CONFIG_SYS_DEBUG_SHELL y
+
+tristate 'Enable Custom Module' CONFIG_SYS_PLAT_CUSMOD n
+bool 'Enable System Debug' CONFIG_SYS_DBG y
+if [ "$CONFIG_SYS_DBG" = "y" ]; then
+	bool '  Enable Assert' CONFIG_SYS_DBG_ASSERT y
+	bool '  Enable Line Number' CONFIG_SYS_DBG_LINENUM n
+	bool '  Enable Log Messgae' CONFIG_SYS_DBG_LOG y
+fi
+bool 'Enable System Watchdog' CONFIG_SYS_WATCHDOG y
+tristate 'Enable VLAN-aware for Linux' CONFIG_SYS_PLAT_LXVLAN y
+tristate 'Kernel System Interface' CONFIG_SYS_PLAT_LXKSI m
+tristate 'System Board Configuration' CONFIG_SYS_PLAT_LXBOARD m
+tristate 'System Kernel Interface' CONFIG_SYS_PLAT_LXSKI m
+endmenu
+
+#############################################################################
+

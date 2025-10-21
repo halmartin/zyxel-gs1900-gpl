@@ -1,0 +1,29 @@
+
+ifndef BLD_CUSTOM_SNMPAGENT_PATH
+BLD_CUSTOM_SNMPAGENT_PATH 	= $(SYS_VENDOR_ROOTDIR)/snmp/private-mib
+endif
+
+#eg, if compile example.c, then add:
+#ifdef CONFIG_PRIVATE_MIB
+#mibgroup_list_lo +=  $(BLD_CUSTOM_SNMPAGENT_PATH)/example.lo
+#mibgroup_list_ft +=  $(BLD_CUSTOM_SNMPAGENT_PATH)/example.ft
+#mibgroup_list_o +=  $(BLD_CUSTOM_SNMPAGENT_PATH)/example.o
+#endif
+
+#
+# Objects
+#
+ifdef CONFIG_PRIVATE_MIB
+#.lo
+mibgroup_list_lo += $(BLD_CUSTOM_SNMPAGENT_PATH)/esMgmt.lo
+mibgroup_list_lo += $(BLD_CUSTOM_SNMPAGENT_PATH)/zyxelManagement.lo
+
+#.ft
+mibgroup_list_ft += $(BLD_CUSTOM_SNMPAGENT_PATH)/esMgmt.ft
+mibgroup_list_ft += $(BLD_CUSTOM_SNMPAGENT_PATH)/zyxelManagement.ft
+
+#.o
+mibgroup_list_o += $(BLD_CUSTOM_SNMPAGENT_PATH)/esMgmt.o
+mibgroup_list_o += $(BLD_CUSTOM_SNMPAGENT_PATH)/zyxelManagement.o
+endif
+

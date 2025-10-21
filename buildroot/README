@@ -1,0 +1,7 @@
+GCC-3.4.4        => MIPSSDE-6-03-00
+GCC-MIPSSDE      => MIPSSDE-6.06.01
+GCC-3.4.6        => GNU GCC 3.4.6
+
+
+binutils-mipssde => MIPSSDE-6-03-00
+binutils-2.18    => GNU binutils 2.18 

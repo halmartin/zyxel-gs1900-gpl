@@ -1,0 +1,139 @@
+.vdframe{
+	position: relative;
+	width: auto;
+	height: 100%;
+	max-width: 1150px;
+	max-height: 180px;
+	overflow-x: auto;
+	overflow-y: hidden;
+
+}
+
+body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,p,blockquote,th,td{
+	margin:0;
+	padding:0;
+	font-family:Arial,Helvetica,sans-serif;
+	font-size:12px;
+}
+table{
+	border-collapse:collapse;
+	border-spacing:0;
+}
+fieldset,img{
+	border:0;
+}
+address,caption,cite,code,dfn,em,strong,th,var{
+	font-style:normal;
+	font-weight:normal;
+}
+ol,ul{
+	list-style:none;
+}
+caption,th{
+	text-align:left;
+}
+q:before,q:after{
+	content:'';
+}
+abbr,acronym{border:0;
+}
+INPUT{
+	FONT-WEIGHT:normal;
+	font-size:12px;
+}
+SELECT{
+	FONT-WEIGHT:normal;
+	font-size:12px;
+	font-family:Arial,Helvetica,sans-serif;
+}
+.off{}
+
+.bg{background: url(images/bg.gif) top left no-repeat;width: 743px;height: 97px;display: block;position: relative;margin-top: 0;margin-right: auto;margin-bottom: 0;margin-left: auto;}
+*{-webkit-text-size-adjust:none}
+
+.led{position: absolute;left: 70px;top: 62px;width: 13px;height: 7px;line-height: 4px; background:#CCC}
+.led_green{background:url(/panel/panel_led_green.png);}
+.led_red{background:url(/panel/panel_led_red.png);}
+
+.sysled{position: absolute;left: 70px;top: 62px;width: 11px;height: 6px;line-height: 4px; background:#CCC}
+
+.sysled_on{background:url(/panel/panel_pwr.gif);}
+.sysled_error{background:url(/panel/panel_sys.gif);}
+.sysled_blink{background:url(/panel/panel_sys_blink.gif);}
+
+.sysled span.name{position: absolute;left: -25px;top: -2px;font-size: 7px;height: 10px;line-height: 10px;color: #fff;text-align: left;
+width: 25px;display: block}
+
+.pwrled{position: absolute;left: 70px;top: 50px;width: 11px;height: 6px; background:#CCC;line-height: 4px}
+.pwrled_on{background:url(/panel/panel_pwr.gif);}
+.pwrled_error{background:url(../images/03.gif);}
+.pwrled span.name{
+	position: absolute;
+	left: -27px;
+	top: -3px;
+	font-size: 7px;
+	height: 10px;
+	line-height: 10px;
+	color: #fff;
+	text-align: left;
+	width: 24px;
+	display: block
+}
+.lnkframe{ position:absolute; left: 139px;
+	top: 62px; width:200px; height:10px;}
+.lnkword{
+	position: absolute;
+	left: 104px;
+	top: 62px;
+	color: #fff;
+	font-size: 7px;
+}
+.lnkframe ul li{
+	float: left;
+	display: block;
+	width: 11px;
+	margin-left: 5px; background:#CCC
+}
+.lnkframe ul li.lnk{ position:relative
+; display:block;width: 11px;height: 6px;line-height: 4px;}
+.lnkframe ul li.lnk_on{background:url(../images/01.gif);}
+.lnkframe ul li.lnk_error{background:url(../images/03.gif);}
+.lnkframe ul li.lnk_blink{background:url(../images/01_blink.gif);}
+.lnkframe ul li span.name{ position:absolute; top:10px;  display:block;
+	font-size: 7px;
+	height: 11px;
+	line-height: 10px;
+	color: #fff;
+	text-align: left;
+	width: 11px; text-align:center;
+}
+.poeword{
+	position: absolute;
+	color: #fff;
+	font-size: 7px;
+}
+
+.lanport{position: absolute;width: 175px;height: 64px;left: 297px;top: 28px}
+.lanport ul li{position: relative;float: left;
+width: 40px;height: 64px;margin-left: 2px;}
+.lanport ul li span.text{position: absolute;top: -14px;left: 0;width: 43px;font-size: 9px;height: 10px;line-height: 10px;color: #fff;text-align: center}
+.lanport ul li span.left{position:absolute;top:3px;left:4px;width:11px;height:6px;line-height:4px;}
+.lanport ul li span.right{position:absolute;top:3px;right:4px;_right:3px;*right:3px;width:11px;height:6px;line-height:4px;}
+.lan1_on, .lan2_on, .lan3_on, .lan4_on, .lan5_on, .lan6_on, .lan7_on, .lan8_on{background:url(../images/port.gif);}
+
+
+.lanport2{position: absolute;width: 175px;height: 64px;left: 488px;top: 28px}
+.lanport2 ul li{position: relative;float: left;
+width: 40px;height: 64px;margin-left: 2px;}
+.lanport2 ul li span.text{position: absolute;top: -14px;left: 0;width: 43px;font-size: 9px;height: 10px;line-height: 10px;color: #fff;text-align: center}
+.lanport2 ul li span.left{position:absolute;top:3px;left:4px;width:11px;height:6px;line-height:4px;}
+.lanport2 ul li span.right{position:absolute;top:3px;right:4px;_right:3px;*right:3px;width:11px;height:6px;line-height:4px;}
+
+
+.lanport ul li.off span.text{color:#b3b3b3}
+.usbport li.off span.text{color:#b3b3b3}
+.wanport ul li.off span.text{color:#b3b3b3}
+.pwrled.off span.name{color:#b3b3b3}
+.sysled.off span.name{color:#b3b3b3}
+.consoleport.off span.name{color:#b3b3b3;}
+

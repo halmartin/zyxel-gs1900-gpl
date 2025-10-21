@@ -1,0 +1,151 @@
+#contentframe{position:relative;width:100%;margin:0 auto;}
+#contentframe .mainconent{ position:relative;margin-left:35px;margin-right: 10px;border-left: 1px solid #ffffff;border-bottom: 1px solid #ffffff;border-right: 1px solid #ffffff; background:#ffffff; z-index:5; margin-bottom:3px; }
+.contentdata{display:block;width:100%; height:30px; background-repeat:repeat-x; margin-bottom:10px; }
+.contentdata .content_title{display:block;float:left;  font-size:12px; color:#ffffff; font-weight:bold; height:29px; line-height:29px; padding-left:24px; font-family:Verdana, Geneva, sans-serif;}
+.contentdata .refresh{ float:right; display:block; width:360px; min-width:360px; height:29px; margin-right:22px;_margin-right:12px;}
+.contentdata .refresh ul li{ float:left;}
+.ignore-btn { text-align: center;font: bold 14px Century Gothic, sans-serif; font-size: 14px; line-height: 18px; text-decoration: none; border: 0px solid #009aff; background-color:#009aff; color:#FFF; width:100px; height:27px; }
+.warningTitle { font-family: "Century Gothic", "Arial", "Helvetica", "sans-serif"; font-size: 20px; color: #004fee; text-decoration: none; padding-top:20px; font-weight: bold; line-height: 24px; }
+.table_frame{border: 1px solid #99bbe8; background:#CCCCCC; margin-bottom:10px;}
+.table_frame a{ color:#0066CC;}
+.table_frame a:hover{ color:#003399; text-decoration:none;}
+.table_title{font-size:12px;color:#39418b;font-weight:bold;text-indent: 4px; background:url(../admin/images/table_top_center.gif); margin-bottom:25px;}
+.refresh_right{ display:block; background:url(../admin/images/i_rightrefresh.gif); width:7px; height:29px;}
+.refresh_center{display:block; background:url(../admin/images/i_center_refresh.gif); width:280x; height:29px;  font-size:10px; color:#1f4f8b;}
+.refresh_left{display:block; background:url(../admin/images/i_left_refresh.gif); width:29px; height:29px;}
+.wizard_frame{ width:100%;}
+.wizard_frame ul li{ float:left; margin-bottom:10px; list-style-type: none;}
+li.w01 a{ display:block; background:url(../admin/images/i_w01.gif) no-repeat; width:100px; height:10px; margin-left:20px; margin-top:10px; text-align:center; padding-top:100px; text-decoration:none; color:#000;}
+li.w02 a{ display:block; background:url(../admin/images/w03.gif) no-repeat; width:100px; height:10px; margin-left:20px; margin-top:10px; text-align:center; padding-top:100px; text-decoration:none; color:#000;}
+li.w03 a{ display:block; background:url(../admin/images/w_ward.gif) no-repeat; width:100px; height:10px; margin-left:20px; margin-top:10px; text-align:center; padding-top:100px; text-decoration:none; color:#000;}
+li.w04 a{ display:block; background:url(../admin/images/w04.gif) no-repeat; width:110px; height:10px; margin-left:20px; margin-top:10px; text-align:center; padding-top:100px; text-decoration:none; color:#000;}
+.percentage{border-bottom: 0px solid #d9d9d9;background:#ffffff;height:22px;  }
+.topbg{ background:url(../image/banner_1.jpg);  background-repeat: no-repeat;}
+.topbanner{ background:url(../image/banner_2.jpg); background-repeat: repeat;}
+.topDebugBlock{font-size: 40px; vertical-align: top; text-align: center; padding-top: 5px;}
+.topDebug{color: white; background-color: red; font-family: "Century Gothic", "Arial", "Helvetica", "sans-serif"; border-radius: 10px;}
+
+.font-1 { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 16px; line-height: 18px; color: #3171B5; text-decoration: none}
+.font-2 { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 20px; line-height: 24px; color: #333333; font-weight: bold;}
+.font-3 { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 13px; line-height: 18px; color: #ffffff; font-weight: bold;}
+.font-4 { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #333333; text-decoration: none}
+.font-4 a { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #004fee;}
+.font-4-white { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #ffffff; text-decoration: none}
+.font-44 { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #fff; line-height: 18px; text-decoration: none; font-weight: bold;}
+.font-5 { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #004fee; font-weight: bold;}
+.font-5-2 { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #333333; font-weight: bold;}
+.font-5 a { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #004fee; font-weight: bold;}
+.font-1-2 { font-family: "Geneva", "Arial", "Helvetica", "san-serif"; font-size: 15px; line-height: 18px; color: #A4D1E8; text-decoration: none}
+.font-1-2-top { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "san-serif"; font-size: 12px; line-height: 18px; color: #0079ff; text-decoration: none; }
+.font-hyperLink { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "san-serif"; font-size: 12px; line-height: 18px; color: #004fee;}
+.font-1-2-menu { font-family: "Century Gothic","Arial", "Tahoma", "Helvetica", "san-serif"; font-weight: bold; font-size: 13px; line-height: 18px; color:#fff; text-decoration: none;}
+.FontTitle { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-weight: bold; font-size: 12px; line-height: 18px; color: #ffffff; text-decoration: none; background:url(../image/tb_home_02.gif); background-repeat: repeat-x; background-position: center;}
+.font-6 { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 11px; color: #FFFFFF}
+.font-7 { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 16px; line-height: 18px; color: #333333; font-weight: bold;}
+.font-7 a { font-family: "Century Gothic","Tahoma", "Arial", "Helvetica", "sans-serif"; font-size: 16px; line-height: 18px; color: #004fee; font-weight: bold;}
+.font-8 { font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 14px; line-height: 18px; color: #333333; text-decoration: none}
+.font-button { text-align: center;font:16px Century Gothic, sans-serif; font-size: 12px; line-height: 18px; text-decoration: none; border: 0px solid #009aff; background-color:#0079ff; color:#FFF;}
+.font-btn { text-align: center;font:16px Century Gothic, sans-serif; font-size: 12px; line-height: 18px; text-decoration: none; border: 0px solid #009aff; background-color:#0079ff; color:#FFF;}
+.button { display:block;margin:5px 10px 0 3px;padding:5px;text-decoration: none;text-align: center;font: bold 13px Century Gothic, Verdana, Arial, Helvetica, sans-serif;width:100px;color:#FFF; outline-style:none;background-color:#0079ff; }
+.deviceName { font-family: "Century Gothic", "Arial", "Helvetica", "sans-serif"; font-size: 18px; color: #0079ff; text-decoration: none; padding-top:0px; font-weight: bold;}
+.font-fix1 { font-family: "Century Gothic","Courier New", "Courier", "mono"; font-size: 9pt; font-style: normal; line-height: normal; font-weight: normal; font-variant: normal; text-transform: none; color: #000000}
+.gray_bg{ background-color:#e5e5e5;}
+.font-NavTitle{ font-family: "Century Gothic","Arial", "Tahoma", "Helvetica", "san-serif"; font-size: 13px; line-height: 18px; color:#fff; text-decoration: none; background-color: #00b2ff; }
+.font-NavSubTitleLink{ font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; color: #ffffff; line-height: 18px; text-decoration: none; font-weight: bold; }
+.NavSubTitle_bgcolor{ background-color: #008dff; }
+.font-title{ font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #333333; text-decoration: none; background-color:#ededed; padding-left:10px;}
+.font-4_pdding{ font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; font-size: 12px; line-height: 18px; color: #333333; text-decoration: none; padding-left:10px;}
+.menu-bgcolor{background-color:#009aff;}
+.menuTopic-bgcolor{background-color:#00b2ff;}
+.menu-bottm-bgcolor{background-color:#0079ff;}
+.table-hr{background-color:#dcdcdc;}
+.tableTitle-bgcolor{background-color:#b4b4b5;}
+/* IE8 uses \0 */
+@media all\0 {
+hr{border-width: 1px;}
+}
+/* IE10 and IE11 both use -ms-high-contrast */
+@media all and (-ms-high-contrast:none)
+{
+hr { border-width: 0.5px;} /* IE10 */
+*::-ms-backdrop, hr { border-width: 0.5px; } /* IE11 */
+}
+/* Webkit browser engine: Safari and Chrome */
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+hr { border-width: 0.5px;}
+}
+/* Webkit browser engine: Firefox */
+@media screen and (-moz-images-in-menus:0) {
+hr { border-width: 0.5px;}
+}
+hr {
+border-style: solid;
+border-color: #dcdcdc;
+}
+input{font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; color: #333333;}
+select{font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; color: #333333;}
+textarea{font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; color: #333333;}
+.bgcolor{background-color:#ededed;}
+.field_bgcolor{background-color:#f0f0f0;}
+.border_color{border-color:#b4b4b5;}
+/*********************************
+New CSS Style for Table
+*********************************/
+.relative {
+position: relative;
+top: -17px;
+}
+.table_padding{ padding-left: 5px; padding-right: 5px;}
+.table_rows_border{border:1px #b4b4b5 solid;}
+.table_border{
+border-left:solid; border-right:solid; border-bottom:solid; border-color:#b4b4b5;border-width:1px;
+}
+.table_title{
+background-image:url(image/tb_status_20.gif); height:25; border-color:#b4b4b5;
+}
+.table_bottom_border{border-bottom:solid; border-color:#dcdcdc; border-width:1px; }
+.table_bg{background-color:#F7F7F7; text-align:center; }
+table{
+word-wrap: break-word;
+word-break:break-all;
+}
+.td_hyperlink_padding{ padding-left: 10px; }
+.td_bgcolor{
+height:32;
+}
+.marginTop{ margin-top:10px; }
+.word_normal{ word-break:normal }
+.content_wordbreak{word-break : break-all;}
+.paddingTop{padding-top:10px;}
+.paddingTop_5 {padding-top:5px;}
+.table_bg_image{ background-image:url(image/tb_20.gif);
+text-align:center;}
+.gray_background{
+color:#5E5E5E;
+background-color:#F0F0F0;
+}
+.border_top{
+border-top:solid; border-color:#b4b4b5;border-width:1px;
+}
+.border_right{
+border-right:solid; border-color:#b4b4b5;border-width:1px;
+}
+.inner_border_right{
+border-right:solid; border-color:#dcdcdc;border-width:1px;
+}
+.border_left{
+border-left:solid; border-color:#b4b4b5;border-width:1px;
+}
+.border_bottom{
+border-bottom:solid; border-color:#b4b4b5;border-width:1px;
+}
+.table_border_left{
+border-left:solid; border-bottom:solid; border-color:#b4b4b5;border-width:1px;
+}
+.table_border_right{
+border-right:solid; border-bottom:solid; border-color:#b4b4b5;border-width:1px;
+}
+.mid{
+vertical-align:middle;
+}
+.note{color:#000000;background-image:url(/image/i_note.png);padding-left:18px;font-weight:bold;background-repeat:no-repeat;height:16px;margin-top:14px;font-size:14px;}

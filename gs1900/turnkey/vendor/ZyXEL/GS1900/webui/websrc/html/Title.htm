@@ -1,0 +1,293 @@
+<html><head>
+ <meta http-equiv="content-type" content="text/html;charset=iso-8859-1">
+
+<title>Web Configurator</title>
+
+<script language=JavaScript>
+<!--
+function checkOS() {
+if(navigator.userAgent.indexOf('Linux') != -1)
+{ var OpSys = "Linux"; }
+else if((navigator.userAgent.indexOf('Win') != -1) &&
+(navigator.userAgent.indexOf('95') != -1))
+{ var OpSys = "Windows95"; }
+else if(navigator.userAgent.indexOf('Win') != -1)
+{ var OpSys = "Windows3.1 or NT"; }
+else if(navigator.userAgent.indexOf('Mac') != -1)
+{ var OpSys = "Macintosh"; }
+else { var OpSys = "other"; }
+return OpSys;
+}
+var OpSys = checkOS();
+// convert all characters to lowercase to simplify testing
+var agt=navigator.userAgent.toLowerCase();
+// *** BROWSER VERSION ***
+// note: on IE5, these return 4, so use is_ie5up to detect IE5.
+var is_major = parseInt(navigator.appVersion);
+var is_minor = parseFloat(navigator.appVersion);
+var is_nav = ((agt.indexOf('mozilla')!=-1) && (agt.indexOf('spoofer')==-1)
+&& (agt.indexOf('compatible') == -1) && (agt.indexOf('opera')==-1)
+&& (agt.indexOf('webtv')==-1));
+var is_nav4 = (is_nav && (is_major == 4));
+var is_nav4up = (is_nav && (is_major >= 4));
+var is_navonly = (is_nav && ((agt.indexOf(";nav") != -1) ||
+(agt.indexOf("; nav") != -1)) );
+var is_nav5 = (is_nav && (is_major == 5));
+var is_nav5up = (is_nav && (is_major >= 5));
+var is_ie = (agt.indexOf("msie") != -1);
+var is_ie3 = (is_ie && (is_major < 4));
+var is_ie4 = (is_ie && (is_major == 4) && (agt.indexOf("msie 5.0")==-1) );
+var is_ie4up = (is_ie && (is_major >= 4));
+var is_ie5 = (is_ie && (is_major == 4) && (agt.indexOf("msie 5.0")!=-1) );
+var is_ie5up = (is_ie && !is_ie3 && !is_ie4);
+var isIE4, isIE4PC, isNav4PC, isNav4, isNav3;
+if (is_ie4 || is_ie4up || is_nav5 || is_nav5up) {
+isIE4 = true;
+if (OpSys != "Macintosh") {
+isIE4PC = true;
+}
+} else if (is_nav4) {
+isNav4 = true;
+if (OpSys != "Macintosh") {
+isNav4PC = true;
+}
+} else if (is_nav) {
+isNav3 = true;
+}
+if (OpSys == "Linux") {
+document.write('<link rel="stylesheet" type="text/css" href="/css/zyxel.css">');
+document.write('<script src="file.js"></script>');
+} else {
+document.write('<link rel="stylesheet" type="text/css" href="/css/zyxel.css">');
+document.write('<script src="file.js"></script>');
+if (isNav4PC) {
+document.write('<link rel="stylesheet" type="text/css" href="/css/zyxel.css">');
+document.write('<script src="file.js"></script>');
+}
+}
+if (is_nav4) {
+if(!window.saveInnerWidth) {
+window.onresize = resizeIt;
+window.saveInnerWidth = window.innerWidth;
+window.saveInnerHeight = window.innerHeight;
+}
+}
+function resizeIt() {
+if (saveInnerWidth < window.innerWidth ||
+saveInnerWidth > window.innerWidth ||
+saveInnerHeight > window.innerHeight ||
+saveInnerHeight < window.innerHeight )
+{
+window.history.go(0);
+}
+}
+function Allapply(fname,obj)
+{
+if (obj.type == 'checkbox') {
+var z = document.getElementsByName(fname);
+for (var i=0; i< z.length; i++) {
+z[i].checked = obj.checked;
+}
+} else if (obj.type == 'text') {
+var z = document.getElementsByTagName('input');
+for (var i=0; i<z.length; i++) {
+if (z[i].name.match(fname) != null) {
+z[i].value = obj.value;
+}
+}
+} else if (obj.type == 'select-one') {
+var z = document.getElementsByTagName('select');
+for (var i=0; i<z.length; i++) {
+if (z[i].name.match(fname) != null) {
+z[i].options[obj.selectedIndex].selected = true;
+}
+}
+} else if (obj.type == 'radio') {
+var z = document.getElementsByTagName('input');
+for (var i=0; i<z.length; i++) {
+if (z[i].name.match(fname) != null) {
+if (z[i].value == obj.value) {
+z[i].checked = true;
+}
+}
+}
+}
+}
+function RadioSelectAll(fname,obj)
+{
+sltValue = obj.options[obj.selectedIndex].value;
+var z = document.getElementsByTagName('input');
+for (var i = 0; i< z.length; i++)
+{
+if (z[i].name.match(fname) != null && parseInt(z[i].value) == parseInt(s</zalue) )
+{
+z[i].checked = true;
+}
+}
+}
+function sltAll(fname, obj)
+{
+sltValue = obj.options[obj.selectedIndex].value;
+var z = document.getElementsByTagName('select');
+for (var i = 0; i < z.length; i++)
+{
+if ( z[i].name.match(fname) != null)
+{
+for (var j = 0; j < z[i].options.length; j++ )
+{
+if (sltValue == z[i].options[j].value)
+{
+z[i].options[j].selected = true;
+}
+}
+}
+}
+}
+function checkIPFormat(ip)
+{
+if (ip.search(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/) != -1)
+{
+var myArray = ip.split(/\./);
+if ((myArray[0] > 255) || (myArray[1] > 255) || (myArray[2] > 255) || (myArray[3] > 255))
+{
+return false;
+}
+return true;
+}
+else
+{
+return false;
+}
+}
+function checkCIDRMask(mask)
+{
+if (mask.search(/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/) != -1)
+{
+var i, j;
+var	isFoundZero;
+var myArray = mask.split(/\./);
+if ((myArray[0] > 255) || (myArray[1] > 255) || (myArray[2] > 255) || (myArray[3] > 255))
+{
+return false;
+}
+isFoundZero = false;
+for (i = 0; i < 4; i++)
+{
+for(j = 8; j > 0; j--)
+{
+if( (myArray[i] & (1 << (j-1)) ) == 0)
+{
+isFoundZero = true;
+}
+else if( isFoundZero == true )
+{
+return false;
+}
+}
+}
+return true;
+}
+return false;
+}
+// -->
+</script>
+
+<script language=JavaScript>
+<!--
+function LinkHelp()
+{
+//location= http://192.168.0.1/US/1/sysinfo.html
+var location = top.main.location.href;
+var split_addr = location.split("//");
+split_addr = split_addr[1].split("/");
+var layerNum = split_addr[2];
+var object;
+if(layerNum == "1"){
+object = objectData_1;
+}else if(layerNum == "2"){
+object = objectData_2;
+}else if(layerNum == "3"){
+object = objectData_3;
+}else if(layerNum == "4"){
+object = objectData_4;
+}else{
+object = objectData;
+}
+//console.log("40==",object);
+for(var i=0; i<object.helpLinkInfo.length; i++){
+if ((location.indexOf(object.helpLinkInfo[i].pagelink) > 0)||(location.toLowerCase().indexOf(object.helpLinkInfo[i].pagelink)>0)){
+PopUp(object.helpLinkInfo[i].href);
+}
+}
+}
+function PopUp(url)
+{
+window.open(url, 'HELP', 'width=640,height=480,scrollbars=yes,resizable=yes');
+}
+// -->
+</script>
+<link rel="stylesheet" type="text/css" href="/css/zyxel.css">
+</head>
+<body background="/image/banner.jpg" leftmargin="0" topmargin="0">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" height="104">
+<tr>
+<td width="24%">
+<table border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td width="112" height="104">
+<map name="logo-maps" >
+<area href="/" shape="rect" coords="4,22,100,45" style="outline:none;" target="_top" />
+</map>
+</td>
+<td align=left valign=top class="deviceName" style="padding-left:15px;"><font>
+GS1900</font></td>
+</tr>
+</table>
+</td>
+<td width="43%">&nbsp;</td>
+<td width="33%">
+<table border="0" cellspacing="0" cellpadding="0" align=right class="relative" style="margin-right:10px;margin-top:-10px;">
+<tr>
+<td class="word_normal" style="padding-right:15px">
+<a href="javascript:parent.main.location.reload(true)" target="main" class="font-1-2-top">
+<img src="/image/mrefresh.png" class="mid">
+<span>
+Refresh	</span>
+</a></td>
+
+<td class="word_normal" style="padding-right:15px">
+<a href="rpSave.html" target="main" class="font-1-2-top">
+<img src="/image/msave.png" class="mid">
+<span>
+Save	</span>
+</a></td>
+
+<td class="word_normal" style="padding-right:15px">
+<a href="rpSys.html" target="_parent" class="font-1-2-top">
+<img src="/image/mhome.png" class="mid">
+<span>
+Status	</span>
+</a></td>
+
+<td class="word_normal" style="padding-right:15px">
+<a href="Logout.html" target="_parent" class="font-1-2-top">
+<img src="/image/mlogout.png" class="mid">
+<span>
+Logout	</span>
+</a></td>
+
+<td class="word_normal" style="padding-right:15px">
+<a href="javascript:LinkHelp()" class="font-1-2-top">
+<img src="/image/mhelp.png" class="mid">
+<span>
+Help	</span>
+</a></td>
+
+</tr>
+</table>
+</td>
+</tr>
+</table>
+
+</body>
+</html>

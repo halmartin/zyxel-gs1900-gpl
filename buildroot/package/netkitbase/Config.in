@@ -1,0 +1,8 @@
+config BR2_PACKAGE_NETKITBASE
+	bool "netkitbase"
+	select BR2_INET_RPC
+	default n
+	help
+	  Old-style inetd.
+
+	  ftp://ftp.uk.linux.org/pub/linux/Networking/netkit/

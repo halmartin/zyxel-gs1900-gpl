@@ -1,0 +1,242 @@
+/*
+ * Copyright (C) 2021 Realtek Semiconductor Corp.
+ * All Rights Reserved.
+ *
+ * This program is the proprietary software of Realtek Semiconductor
+ * Corporation and/or its licensors, and only be used, duplicated,
+ * modified or distributed under the authorized license from Realtek.
+ *
+ * ANY USE OF THE SOFTWARE OTHER THAN AS AUTHORIZED UNDER
+ * THIS LICENSE OR COPYRIGHT LAW IS PROHIBITED.
+ *
+ * $Date: 2021-08-11 (Wed, 11 Aug 2021) $
+ *
+ * Purpose : PSE communication commands for REALTEK RTL8238B
+ *
+ * Feature : PoE REALTEK RTL8238B
+ *
+ */
+
+#ifndef __REALTEK_RTL8238B_CMD_H__
+#define __REALTEK_RTL8238B_CMD_H__
+
+/*
+ * Include Files
+ */
+#include <common/sys_def.h>
+#include "rtl8238b_smi.h"
+
+/*
+ * Symbol Definition
+ */
+#define RTL8238B_CMD_RETRY_COUNT        16
+#define RTL8238B_CMD_RETRY_DELAY        50      /* ms */
+
+#define RTL8238B_CMD_PORT_GROUP_END     0xFFFFFFFF
+
+/*
+ * Data Type Declaration
+ */
+typedef enum rtl8238b_pm_e
+{
+    RTL8238B_PM_NONE = 0,
+    RTL8238B_PM_STATIC_PRIORITY,
+    RTL8238B_PM_DYNAMIC_PRIORITY,
+    RTL8238B_PM_STATIC_ONLY,
+    RTL8238B_PM_DYNAMIC_ONLY,
+    RTL8238B_PM_END,
+} rtl8238b_pm_t;
+
+typedef enum rtl8238b_port_pwrlimit_mode_e
+{
+    RTL8238B_PORT_PWRLIMIT_MODE_NONE = 0,
+    RTL8238B_PORT_PWRLIMIT_MODE_CLASS,
+    RTL8238B_PORT_PWRLIMIT_MODE_USER,
+    RTL8238B_PORT_PWRLIMIT_MODE_END,
+} rtl8238b_port_pwrlimit_mode_t;
+
+typedef enum rtl8238b_port_pwrPair_e
+{
+    RTL8238B_PORT_PWRPAIR_ALTERNATIVE_A = 0,
+    RTL8238B_PORT_PWRPAIR_ALTERNATIVE_B,
+    RTL8238B_PORT_PWRPAIRCONFIG_END,
+} rtl8238b_port_pwrPair_t;
+
+typedef enum rtl8238b_port_priority_e
+{
+    RTL8238B_PORT_PRIORITY_LOW = 0,
+    RTL8238B_PORT_PRIORITY_MEDIUM,
+    RTL8238B_PORT_PRIORITY_HIGH,
+    RTL8238B_PORT_PRIORITY_CRITICAL,
+    RTL8238B_PORT_PRIORITY_MODE_END,
+} rtl8238b_port_priority_t;
+
+typedef enum rtl8238b_port_power_mode_e
+{
+    RTL8238B_PORT_POWER_MODE_IEEE_AF = 0,
+    RTL8238B_PORT_POWER_MODE_IEEE_AF_HIGH_INRUSH,
+    RTL8238B_PORT_POWER_MODE_IEEE_AT_COMPATIBLE,
+    RTL8238B_PORT_POWER_MODE_IEEE_AT,
+    RTL8238B_PORT_POWER_MODE_END,
+} rtl8238b_port_power_mode_t;
+
+typedef enum rtl8238b_port_detect_mode_e
+{
+    RTL8238B_DETECT_MODE_2POINT = 0,
+    RTL8238B_DETECT_MODE_2POINT_LEGACY,
+    RTL8238B_DETECT_MODE_END,
+} rtl8238b_port_detect_mode_t;
+
+typedef enum rtl8238b_port_status_e
+{
+    RTL8238B_PORT_STATUS_DISABLED = 0,
+    RTL8238B_PORT_STATUS_SEARCHING,
+    RTL8238B_PORT_STATUS_POWER_DELIVERING,
+    RTL8238B_PORT_STATUS_TEST_MODE,
+    RTL8238B_PORT_STATUS_FAULT,
+    RTL8238B_PORT_STATUS_OTHER_FAULT,
+    RTL8238B_PORT_STATUS_POWER_REQUESTING,
+    RTL8238B_PORT_STATUS_END,
+} rtl8238b_port_status_t;
+
+typedef enum rtl8238b_port_fault_e
+{
+    RTL8238B_PORT_FAULT_OVLO = 0,
+    RTL8238B_PORT_FAULT_MPS_ABSENT,
+    RTL8238B_PORT_FAULT_SHORT,
+    RTL8238B_PORT_FAULT_OVERLOAD,
+    RTL8238B_PORT_FAULT_POWER_DENIED,
+    RTL8238B_PORT_FAULT_THERMAL_SHUTDOWN,
+    RTL8238B_PORT_FAULT_STARTUP_FAILURE,
+    RTL8238B_PORT_FAULT_UVLO,
+    RTL8238B_PORT_FAULT_END,
+} rtl8238b_port_fault_t;
+
+typedef enum rtl8238b_class4_pwrAlloc_e
+{
+    RTL8238B_CLASS4_PWRALLOC_22500 = 0,
+    RTL8238B_CLASS4_PWRALLOC_26500,
+    RTL8238B_CLASS4_PWRALLOC_31200,
+    RTL8238B_CLASS4_PWRALLOC_37000,
+    RTL8238B_CLASS4_PWRALLOC_END,
+} rtl8238b_class4_pwrAlloc_t;
+
+typedef enum rtl8238b_port_stats_e
+{
+    RTL8238B_PORT_STATS_INVALID_SIGNATURE = 0,
+    RTL8238B_PORT_STATS_POWER_DENIED,
+    RTL8238B_PORT_STATS_OVERLOAD,
+    RTL8238B_PORT_STATS_UNDERLOAD,
+    RTL8238B_PORT_STATS_SHORT_CURRENT,
+    RTL8238B_PORT_STAT_TYPE_END,
+} rtl8238b_portStats_t;
+
+typedef enum rtl8238b_cmd_s
+{
+    RTL8238B_CMD_REQUEST = 0,
+
+    /* Following commands are ordered by PSE commands */
+    RTL8238B_CMD_PSE_ENABLE_SET,
+    RTL8238B_CMD_PORT_PSE_ENABLE_GROUP_SET,
+    RTL8238B_CMD_SYSTEM_RESET_SET,
+    RTL8238B_CMD_PORT_RESET_GROUP_SET,
+    RTL8238B_CMD_SYSTEM_POWER_SET,
+    RTL8238B_CMD_PORT_MAP_ENABLE_SET,
+    RTL8238B_CMD_PORT_MAP_SET,
+    RTL8238B_CMD_PORT_FUNCTION_MODE_GROUP_SET,
+    RTL8238B_CMD_PORT_DETECT_MODE_GROUP_SET,
+    RTL8238B_CMD_PORT_DETECT_FORCE_TRIGGER_GROUP_SET,
+    RTL8238B_CMD_PORT_CLASS_FORCE_TRIGGER_GROUP_SET,
+    RTL8238B_CMD_PORT_POWER_MODE_GROUP_SET,
+    RTL8238B_CMD_PORT_FORCE_INRUSH_GROUP_SET,
+    RTL8238B_CMD_SYSTEM_PARAM_SET,
+    RTL8238B_CMD_PORT_DISCONNECT_TYPE_GROUP_SET,
+    RTL8238B_CMD_POWER_METHOD_SET,
+    RTL8238B_CMD_POWER_METHOD_EXTEND_SET,
+    RTL8238B_CMD_PORT_PWRLIMIT_MODE_GROUP_SET,
+    RTL8238B_CMD_PORT_PWRLIMIT_GROUP_SET,     /* 0.2 Watt */
+    RTL8238B_CMD_PORT_BT_PWRLIMIT_GROUP_SET,  /* 0.4 Watt */
+    RTL8238B_CMD_PORT_PRIORITY_GROUP_SET,
+    RTL8238B_CMD_SYSTEM_PORT_EVENT_MASK_SET,
+
+    /* FW related commands */
+    RTL8238B_CMD_JUMP_TO_LOADER_SET,
+    RTL8238B_CMD_JUMP_TO_RUNTIME_SET,
+
+    /* Debug commands */
+    RTL8238B_CMD_DEBUG_REG_SET,
+
+    RTL8238B_CMD_QUERY,
+    RTL8238B_CMD_SYSTEM_STATUS_GET,
+    RTL8238B_CMD_SYSTEM_POWER_GET,
+    RTL8238B_CMD_PORT_STATUS_GET,
+    RTL8238B_CMD_PORT_STATUS_GROUP_GET,
+    RTL8238B_CMD_PORT_MEASURE_GET,
+    RTL8238B_CMD_PORT_STATS_GET,
+    RTL8238B_CMD_PORT_EVENT_STATUS_GET,
+    RTL8238B_CMD_GLOBAL_RESET_REASON_GET,
+    RTL8238B_CMD_PORT_CONFIG_GET,
+    RTL8238B_CMD_PORT_EXT_CONFIG_GET,
+    RTL8238B_CMD_SYSTEM_EXT_CONFIG_GET,
+    RTL8238B_CMD_PM_CONFIG_GET,
+    RTL8238B_CMD_PORT_FUNCTION_MODE_GROUP_GET,
+    RTL8238B_CMD_PORT_DETECT_FORCE_TRIGGER_GROUP_GET,
+
+
+    /* Debug commands */
+    RTL8238B_CMD_DEBUG_REG_SET,
+    RTL8238B_CMD_DEBUG_REG_GET,
+
+    RTL8238B_CMD_END,
+} rtl8238b_cmd_t;
+
+typedef struct rtl8238b_msg_s
+{
+    uint8   cmd;
+    uint8   seq;
+    uint8   payload[9];
+    uint8   checksum[1];
+} rtl8238b_msg_t;
+
+/*
+ * Macro Definition
+ */
+
+/*
+ * Function Declaration
+ */
+
+/* Function Name:
+ *      rtl8238b_cmd_set
+ * Description:
+ *      Set the rtl8238b message
+* Input:
+ *      None
+ * Output:
+ *      None
+ * Return:
+ *      SYS_ERR_OK
+ *      SYS_ERR_FAILED
+ * Note:
+ *      None
+ */
+extern int32 rtl8238b_cmd_set(rtl8238b_cmd_t cmd, ...);
+
+/* Function Name:
+ *      rtl8238b_cmd_get
+ * Description:
+ *      get the rtl8238b message
+ * Input:
+ *      None
+ * Output:
+ *      None
+ * Return:
+ *      SYS_ERR_OK
+ *      SYS_ERR_FAILED
+ * Note:
+ *      None
+ */
+extern int32 rtl8238b_cmd_get(rtl8238b_cmd_t cmd, rtl8238b_msg_t *pMsg, ...);
+
+#endif /* __REALTEK_RTL8238B_H__ */
+

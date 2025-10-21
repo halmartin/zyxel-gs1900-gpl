@@ -1,0 +1,15 @@
+choice 'Board Model Select Type' "CONFIG CONFIG_SYS_BOARD_SEL_TYPE_CONFIG \
+                                  FLASH CONFIG_SYS_BOARD_SEL_TYPE_FLASH \
+                                  GPIO CONFIG_SYS_BOARD_SEL_TYPE_GPIO \
+                                 " CONFIG
+if [ "$CONFIG_SYS_BOARD_SEL_TYPE_CONFIG" = "y" ]; then
+	choice 'Select Board Model' "GS1810-8 CONFIG_SYS_BM_GS1810_8 \
+				     			 GS1810-8HP CONFIG_SYS_BM_GS1810_8HP \
+	                             GS1810-16 CONFIG_SYS_BM_GS1810_16 \
+                                 GS1810-24 CONFIG_SYS_BM_GS1810_24 \
+                	             GS1810-24E CONFIG_SYS_BM_GS1810_24E \
+                                 GS1810-24HP CONFIG_SYS_BM_GS1810_24HP \
+                                 GS1810-48 CONFIG_SYS_BM_GS1810_48 \
+                                 GS1810-48HP CONFIG_SYS_BM_GS1810_48HP \
+                                 "GS1810-24
+fi

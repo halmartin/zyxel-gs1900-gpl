@@ -1,0 +1,186 @@
+@import url("/css/reset.css");
+
+input{font-family: "Century Gothic","Arial", "Helvetica", "sans-serif"; color: #333333;}
+.swMain {position:relative;display:block; margin:0; padding:0;
+border: 0px solid #CCC;overflow:visible;float:left;width:874px;}
+.swMain .stepContainer {display:block;position: relative;
+ margin: 0;padding:0; border: 0px solid #CCC; overflow:hidden;clear:both;height:300px;
+}
+
+.swMain .stepContainer div.content {display:block;position: absolute;float:left;margin: 5;padding:5px;  border: 1px solid #cccccc;  font: normal 12px "Century Gothic","Arial", "Helvetica", "sans-serif";color:#5A5655; background-color:#fff;  height:570px;text-align:left;   z-index:88; -webkit-border-radius: 5px;-moz-border-radius  : 5px; width:832px;clear:both;padding:20px;
+
+}
+
+.swMain div.actionBar {display:block;position: relative; clear:both; margin: 3px 0 0 0;   border:1px solid #ffffff;padding:0;color:#5A5655; filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#ebeae6', endColorstr = '#c5cae0');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr = '#ebeae6', endColorstr = '#c5cae0')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+background-image: -moz-linear-gradient(top, #ffffff, #ffffff);
+background-image: -ms-linear-gradient(top, #ffffff, #ffffff);
+background-image: -o-linear-gradient(top, #ffffff, #ffffff);
+background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#ffffff));
+background-image: -webkit-linear-gradient(top, #ffffff, #ffffff);
+background-image: linear-gradient(top, #ffffff, #ffffff);
+/*--IE9 DOES NOT SUPPORT CSS3 GRADIENT BACKGROUNDS--*/
+height:40px;text-align:left;overflow:auto;    z-index:88; -webkit-border-radius: 5px;-moz-border-radius  : 5px;left:0;
+}
+
+.swMain .stepContainer .StepTitle {display:block;position: relative;margin:0;   border:1px solid #ffffff;padding:5px;   font: bold 16px "Century Gothic","Arial", "Helvetica", "sans-serif"; color:#0079ff;    background-color:#ffffff;clear:both;text-align:left; z-index:88;-webkit-border-radius: 5px;-moz-border-radius  : 5px; margin-bottom:20px;
+}
+.swMain ul.anchor {position: relative;display:block; float:left;list-style: none;padding: 0px;  margin: 10px 0;       clear: both; border: 0px solid #CCCCCC;    background: transparent; /*#EEEEEE */
+}
+.swMain ul.anchor li{ position: relative;  display:block; margin: 0;padding: 0; padding-left:3px; padding-right: 3px;border: 0px solid #E0E0E0;      float: left;
+}
+/* Anchor Element Style */
+.swMain ul.anchor li a {display:block;position:relative;float:left;margin:0;padding:3px;height:60px;width:230px; text-decoration: none;outline-style:none;-moz-border-radius  : 5px;-webkit-border-radius: 5px; z-index:99;
+}
+.swMain ul.anchor li a .stepNumber{position:relative;float:left;width:30px;text-align: center;padding:5px;padding-top:0;
+font: bold 45px "Century Gothic","Arial", "Helvetica", "sans-serif";
+}
+.swMain ul.anchor li a .stepDesc{ position:relative; display:block;float:left; text-align: left;padding:5px;
+font: bold 20px "Century Gothic","Arial", "Helvetica", "sans-serif";
+}
+.swMain ul.anchor li a .stepDesc small{font: normal 12px "Century Gothic","Arial", "Helvetica", "sans-serif";
+}
+.swMain ul.anchor li a.selected{color:#F8F8F8;background:#0079ff;border: 0px solid #06C;cursor:text;
+box-shadow: 0px 0px 0px #888;}
+.swMain ul.anchor li a.selected:hover {color:#fff;  background:#009aff; }
+
+.swMain ul.anchor li a.done { position:relative;color:#FFF;  background:#33c1ff;   z-index:99;
+}
+.swMain ul.anchor li a.done:hover {color:#5A5655;  background:#66d1ff;   }
+.swMain ul.anchor li a.disabled {color:#CCCCCC;  background: #ededed;border: 1px solid #CCC;   cursor:text;   }
+.swMain ul.anchor li a.disabled:hover {color:#CCCCCC;   background: #F8F8F8;     }
+
+.swMain ul.anchor li a.error {color:#6c6c6c !important;  background: #f08f75 !important;border: 1px solid #fb3500 !important;
+}
+.swMain ul.anchor li a.error:hover {color:#000 !important;}
+
+.swMain .buttonNext {display:block;float:right;margin:5px 3px 0 3px;padding:5px;text-decoration: none;text-align: center;font: bold 13px "Century Gothic","Arial", "Helvetica", "sans-serif";width:100px;color:#FFF;outline-style:none;background-color:#0079ff ; border: 1px solid #0079ff;-moz-border-radius  : 5px; -webkit-border-radius: 5px;
+}
+.swMain .buttonDisabled {color:#F8F8F8  !important;background-color: #CCCCCC !important;border: 1px solid #CCCCCC  !important;cursor:text;    }
+.swMain .buttonPrevious {display:block;float:right;margin:5px 3px 0 3px;padding:5px;text-decoration: none;text-align: center;font: bold 13px "Century Gothic","Arial", "Helvetica", "sans-serif";width:100px;color:#FFF;outline-style:none;background-color:#33c1ff; border: 1px solid #33c1ff;-moz-border-radius  : 5px; -webkit-border-radius: 5px;
+}
+.swMain .buttonFinish {display:block;float:right; margin:5px 0 0 3px;padding:5px;text-decoration: none;text-align: center;font: bold 13px "Century Gothic","Arial", "Helvetica", "sans-serif";width:100px;color:#FFF; outline-style:none;background-color:#0079ff; border: 1px solid #0079ff; -moz-border-radius  : 5px; -webkit-border-radius: 5px;
+}
+
+/* Form Styles */
+
+.txtBox { border:1px solid #CCCCCC;color:#5A5655; font:13px "Century Gothic","Arial", "Helvetica", "sans-serif"; padding:2px; width:430px;}
+.txtBox:focus {border:1px solid #EA8511;}
+
+.swMain .loader {position:relative;  display:none;float:left;  margin: 2px 0 0 2px; padding:8px 10px 8px 40px; border: 1px solid #FFD700; font: bold 13px "Century Gothic","Arial", "Helvetica", "sans-serif"; color:#5A5655; background: #FFF url(/admin/images/loader.gif) no-repeat 5px;  -moz-border-radius  : 5px;-webkit-border-radius: 5px;z-index:998;
+}
+.swMain .msgBox {position:relative;   display:none;float:left;margin: 4px 0 0 5px; padding:5px;border: 1px solid #FFD700;
+background-color: #FFFFDD; font: normal 12px "Century Gothic","Arial", "Helvetica", "sans-serif"; color:#5A5655;        -moz-border-radius  : 5px;-webkit-border-radius: 5px; z-index:999;min-width:200px;  }
+.swMain .msgBox .content { font: normal 12px "Century Gothic","Arial", "Helvetica", "sans-serif";padding: 0px;float:left;
+}
+.swMain .msgBox .close {border: 1px solid #CCC; border-radius: 3px; color: #CCC;display: block;float: right; margin: 0 0 0 5px;outline-style: none;padding: 0 2px 0 2px;position: relative;text-align: center; text-decoration: none;}
+.swMain .msgBox .close:hover{color: #EA8511;border: 1px solid #EA8511;  }
+
+.w_text{ display:block;margin:0 auto;color:#000000; font-size:14px;line-height:13px;width:90%;}
+.w_text ul{ clear:both;}
+.w_text ul li{float:left; margin-bottom:4px; }
+.w_text ul li.all_table{display:block; width:98%;}
+.w_text ul li.left_table{display:block; width:35%;font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";}
+.w_text ul li.right_table{ display:block; width:63%; color:#036;font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";}
+.w_text2{ display:block; width:90%;margin:0 auto;color:#000000; font-size:12px; line-height:13px;}
+.one_right{margin-left:20px;}
+/*for wrireless general*/
+.w_text3{ display:block; width:90%;margin:0 auto;color:#000000; font-size:12px;}
+.w_text3 ul li{float:left;}
+.w_text3 ul li.left_table{display:block; width:45%;}
+.w_text3 ul li.right_table{ display:block; width:55%;}
+/*text indent*/
+.w_text4{ display:block;margin:0 auto;color:#000000; font-size:12px;line-height:13px;width:100%;}
+.w_text4 ul li{float:left;}
+.w_text4 ul li.all_table{display:block; width:98%;text-indent:18px;}
+.w_text4 ul li.left_table{display:block; width:35%; text-indent:18px;}
+.w_text4 ul li.right_table{ display:block; width:63%;}
+
+/*table define*/
+.w_table{ display:block; width:90%;margin:0 auto;color:#000; font-size:12px;  margin-bottom:2px; clear:both; }
+
+.swMain .stepContainer div.content p{ padding:0px 15px;}
+.swMain .stepContainer div.content h2{ padding:0px 15px;}
+
+
+.list { background:url(/admin/images/portbg.jpg) no-repeat; width:30px; height:26px;  } .items .ui-selected { background: red; color: white; font-weight:bold; } .items { list-style-type: none; margin-left: 10px; padding: 0; width:200px; float:left; } .items li{ margin: 2px; padding: 2px; cursor:pointer; border-radius: 3px;margin-bottom:10px; } .highlight{ border:2px solid #069; font-weight:bold; } li.list{ float:left;}
+ul.items{ display:block;  font-family:Arial, Helvetica, sans-serif; font-size:11px; }
+ul.items li.list{ float:left}
+ul.items li.list span{ display:block; padding-top:25px; text-align:left; font-size : 9px; -webkit-transform : scale(0.75); display : inline-block;text-indent:-5px;*text-indent:0px;}
+
+.vlanTag{ position:absolute; width:95%; height:520px; overflow:hidden;}
+.vlanTag ul li{ list-style-type:none; float:left;}
+.vlanTag ul li .vlanO{ position:relative; width:208px; height:510px; -moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px; padding-top:10px; filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#dad9db', endColorstr = '#fff6f5');
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr = '#dad9db', endColorstr = '#fff6f5')";
+background-image: -moz-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -ms-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -o-linear-gradient(top, #dad9db, #fff6f5);
+background-image: -webkit-gradient(linear, center top, center bottom, from(#dad9db), to(#fff6f5));
+background-image: -webkit-linear-gradient(top, #cccccc, #cccccc);background-image: linear-gradient(top, #dad9db, #fff6f5);-moz-background-clip: padding;
+-webkit-background-clip: padding-box;background-clip: padding-box;
+
+}
+
+.vlanTag ul li .vlanarea{position: absolute;width: 618px;overflow-y: auto;overflow-x: hidden;left: 210px;top: 0px;}
+
+.vlanTag ul li .vlanarea2{position: absolute;width: 500px;height:280px;overflow-y: auto;overflow-x: hidden;left: 18px;top: 0px;
+}
+
+.qosTag2{ position:absolute; width:95%; height:520px; overflow:hidden; margin-top:-50px;}
+.qosTag2 ul li .qosarea2{position: absolute;width: 500px;overflow-y: auto;overflow-x: hidden;left: 18px;top: 0px;
+}
+.txtCenter {font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";text-align:center;}
+.normalTxt {font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";}
+ .area{width: 220px;display: block;height: 400px;-moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px;
+ }
+
+ .area1{width: 220px;display: block;height: 505px;-moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px;margin-left:30px;
+ }
+
+ .area2{width: 160px;display: block;height: 240px;-moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px;color: #000;
+}
+
+ .area48{width: 190px;display: block;height: 499px;-moz-border-radius: 5px;-webkit-border-radius: 5px;border-radius: 5px;color: #000;
+}
+
+
+.bluetitle{display:block; width:95%; padding:0px 20px; color:#036;font-family: "Century Gothic","Arial", "Helvetica", "sans-serif";margin-top:-15px;}
+
+
+ul.selectVlan{ display:block; width:100%}
+
+ul.selectVlan li{float:left;}
+ul.selectVlan li.orframe{  width:40%;-moz-border-radius: 11px;
+-webkit-border-radius: 11px;
+border-radius: 11px; padding:10px;
+/*IE 7 AND 8 DO NOT SUPPORT BORDER RADIUS*/
+filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#99c9ff', endColorstr = '#409aff');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr = '#99c9ff', endColorstr = '#409aff')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+background-image: -moz-linear-gradient(top, #ccf0ff, #ccf0ff);
+background-image: -ms-linear-gradient(top, #ccf0ff, #ccf0ff);
+background-image: -o-linear-gradient(top, #ccf0ff, #ccf0ff);
+background-image: -webkit-gradient(linear, center top, center bottom, from(#ccf0ff), to(#ccf0ff));
+background-image: -webkit-linear-gradient(top, #ccf0ff, #ccf0ff);
+background-image: linear-gradient(top, #ccf0ff, #ccf0ff);
+-moz-background-clip: padding;
+-webkit-background-clip: padding-box;
+background-clip: padding-box;
+/*Use "background-clip: padding-box" when using rounded corners to avoid the gradient bleeding through the corners*/
+/*--IE9 WILL PLACE THE FILTER ON TOP OF THE ROUNDED CORNERS--*/
+}
+
+.blue1{ border:3px #3c9f00 solid; background: #fff; }
+.blue2{  border:3px #ffa700 solid; background:#fff;}
+.blue3{ border:3px  #99e0ff solid; background:#fff;}
+
+ .area3{width: 80px;display: block;height: 29px;background:url(/admin/images/portbg2.jpg) no-repeat;color: #000; margin-left:25%;}

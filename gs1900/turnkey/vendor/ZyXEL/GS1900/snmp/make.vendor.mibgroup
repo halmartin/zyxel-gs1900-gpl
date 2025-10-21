@@ -1,0 +1,33 @@
+
+ifndef BLD_CUSTOM_PRIVATEMIB_PATH
+BLD_CUSTOM_PRIVATEMIB_PATH 	= $(SYS_VENDOR_ROOTDIR)/snmp/private-mib
+endif
+
+#eg, if compile example.c, then add:
+#ifdef CONFIG_PRIVATE_MIB
+#mib_module_list_o +=  $(BLD_CUSTOM_PRIVATEMIB_PATH)/example.o
+#mib_module_list_lo +=  $(BLD_CUSTOM_PRIVATEMIB_PATH)/example.lo
+#mib_module_list_c +=  $(BLD_CUSTOM_PRIVATEMIB_PATH)/example.c
+#mib_module_list_ft +=  $(BLD_CUSTOM_PRIVATEMIB_PATH)/example.ft
+#endif
+
+
+ifdef CONFIG_PRIVATE_MIB
+#.o
+mib_module_list_o += $(BLD_CUSTOM_PRIVATEMIB_PATH)/esMgmt.o
+mib_module_list_o += $(BLD_CUSTOM_PRIVATEMIB_PATH)/zyxelManagement.o
+
+#.lo
+mib_module_list_lo += $(BLD_CUSTOM_PRIVATEMIB_PATH)/esMgmt.lo
+mib_module_list_lo += $(BLD_CUSTOM_PRIVATEMIB_PATH)/zyxelManagement.lo
+
+#.c
+mib_module_list_c += $(BLD_CUSTOM_PRIVATEMIB_PATH)/esMgmt.c
+mib_module_list_c += $(BLD_CUSTOM_PRIVATEMIB_PATH)/zyxelManagement.c
+
+#.ft
+mib_module_list_ft += $(BLD_CUSTOM_PRIVATEMIB_PATH)/esMgmt.ft
+mib_module_list_ft += $(BLD_CUSTOM_PRIVATEMIB_PATH)/zyxelManagement.ft
+endif
+
+

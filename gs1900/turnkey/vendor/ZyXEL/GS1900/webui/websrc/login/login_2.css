@@ -1,0 +1,174 @@
+body {
+	margin:0;padding:0;
+    background: #f2f2f2 url(./login_background.png) center fixed no-repeat;
+    background-size:cover;-moz-background-size:cover;-webkit-background-size:cover;-o-background-size:cover;
+}
+html, body {
+	height: 100%; overflow: hidden;
+}
+.login_content_bg {
+	background-color: #ffffff; box-shadow:0px 0px 1px rgba(0,0,0,.2); width: 580px; height: 380px; z-index:10;
+	position:absolute; left:50%; top:50%;margin-left:-314px;margin-top:-235px;
+}
+.login_logo {
+	background: url(./login_logo.png); width: 90px; height: 20px; z-index:10;
+	position:absolute; left:3%; top:5%;float:left;
+}
+.login_speedtest {
+	background: url(./speed_test_icon.png); width: 31px; height: 24px; z-index:10;
+	position:absolute; right:12%; top:5%;float:left;
+}
+.login_speedtest_text {
+	z-index:10;font-size:13px; color:#666666;font-family: "Century Gothic";
+	position:absolute; right:9%; top:10%;float:left;
+}
+.login_speedtest_text_hover:hover {
+	color:#00b2ff;font-weight:bold;cursor:pointer;
+}
+.login_model {
+	width: 480px; height: 40px; z-index:10;font-size:26px;
+	position:absolute; left:50%;; top:15%;float:left;margin-left:-240px; color:#333333; text-align: center; font-weight:bold; font-family: "Century Gothic";
+}
+.chgpw_model {
+	width: 480px; height: 40px; z-index:10;font-size:26px;
+	position:absolute; left:50%;; top:12%;float:left;margin-left:-240px; color:#333333; text-align: center; font-weight:bold; font-family: "Century Gothic";
+}
+.login_model_info {
+	width: 480px; height: 25px; z-index:10;
+	position:absolute; left:50%; top:25%;margin-left:-240px;font-size:14px; color:#666666; text-align: center;font-family: "Century Gothic";
+}
+.login_account_icon {
+	background: url(./account_user.png); width: 31px; height: 31px; z-index:10;
+	position:absolute; left:30%; top:41%;float:left;
+}
+.login_account_area {
+	z-index:10;position:absolute; left:37%; top:42%;float:left;height: 31px;width:190px;
+}
+.login_account_content {
+	font-size:16px; color:#575757; text-align: left;font-family: "Century Gothic";width:190px;
+	border: none; border-bottom:1px solid;
+}
+.login_account_content:hover {
+	border: none; border-bottom:1px solid #00b2ff;
+}
+.login_password_icon {
+	background: url(./account_password.png); width: 31px; height: 31px; z-index:10;
+	position:absolute; left:30%; top:51%;float:left;
+}
+.login_password_area {
+	z-index:10;position:absolute; left:37%; top:52%;float:left;height: 31px; width:190px;
+}
+.login_password_content {
+	font-size:16px; color:#575757; text-align: left;font-family: "Century Gothic";width:190px;
+	border: none; border-bottom:1px solid;
+}
+.login_password_content:hover {
+	border: none; border-bottom:1px solid #00b2ff;
+}
+.login_note {
+	font-size:13px; color:#666666; text-align:left;font-family: "Century Gothic";
+	position:absolute; left:230px; top:61%; width: 280px; height:36px;text-align:left;
+}
+.chgpw_note {
+	font-size:13px; color:#666666; text-align:left;font-family: "Century Gothic";
+	position:absolute; left:230px; top:61%; width: 280px; height:36px;text-align:left;
+}
+.chgpw_maxAlph{
+	font-size:13px; color:#666666; text-align:left;font-family: "Century Gothic";
+	position:absolute; left:210px; top:64%; width: 280px; height:36px;text-align:left;
+}
+.login_showerror {
+	font-family: "Century Gothic";position:absolute; left:230px; top:65%; width: 250px; height:36px; font-weight:bold;
+	font-size:13px; color:#ff2837; text-align: left;
+}
+.login_button {
+	position:absolute;left:50%;top:82%;width:14%; height:6%;z-index:10;margin-left:-65px;
+}
+.login_button_content {
+	font-size:21px; color:#00b2ff; text-align:center;font-family: "Century Gothic";font-weight:bold;width: 130px; height: 40px;
+	background-color: #ffffff;text-decoration: none;display: inline-block; border: 1px solid #00b2ff; -webkit-transition-duration: 0.4s;transition-duration: 0.4s;
+}
+.login_button_content:hover {
+    background-color: #00b2ff;
+    color: white;
+}
+@media screen and (max-width: 1280px)
+{
+	.login_folder {
+		background: url(./folder.png) no-repeat; width: 122px; height: 35px; z-index:10;
+		position:absolute; left:0%; top:100%;float:left;
+		background-size:122px 35px;-moz-background-size:120px 35px;-webkit-background-size:120px 35px;-o-background-size:120px 35px;
+	}
+}
+@media screen and (min-width: 1281px)
+{
+	.login_folder {
+		background: url(./folder.png) no-repeat; width: 111px; height: 35px; z-index:10;
+		position:absolute; left:0%; top:100%;float:left;
+		background-size:112px 35px;-moz-background-size:97px 35px;-webkit-background-size:97px 35px;-o-background-size:101px 35px;
+	}
+}
+.login_folder_note {
+	background: url(./i_note_new.png) left center no-repeat; width: 80px; height: 22px; z-index:10;padding-left:18px;padding-top:0px;
+	position:absolute; left:20%; top:103%;float:left;font-size:18px; color:#555555; text-align: left;font-family: "Century Gothic";font-weight:bold;
+}
+.login_folder_note_content {
+	width: 550px; height: 75px; z-index:10;position:absolute; left:20%; top:109%;font-size:14px; color:#555555; text-align: left;font-family: "Century Gothic";
+}
+.chgpw_title {
+	width:300px;margin-left:-150px;z-index:10;position:absolute; left:50%; top:23%;font-size:18px; color:#00b2ff; text-align:center;font-family: "Century Gothic";font-weight:bold;
+}
+.chgpw_text {
+	width:500px;margin-left:-250px;z-index:10;position:absolute; left:50%; top:30%;font-size:14px; color:#666666; text-align:center;font-family: "Century Gothic";
+}
+.chgpw_newpassword {
+	width:200px;z-index:10;position:absolute; left:1%; top:45%;font-size:16px;color:#666666;text-align:right;font-family:"Century Gothic";
+}
+.chgpw_chkpassword {
+	width:200px;z-index:10;position:absolute; left:1%; top:53%;font-size:16px;color:#666666;text-align:right;font-family:"Century Gothic";
+}
+.chgpw_confirm {
+	display:block;width:400px;margin-left:-200px;z-index:10;position:absolute; left:50%; top:165px;font-size:16px; color:#888888; text-align:center;font-family: "Century Gothic";
+}
+.speedtest_result{
+	width:200px;z-index:10;position:absolute; left:50%; top:56%;font-size:45px;color:#00b2ff;text-align:center;font-family:"Century Gothic";margin-left:-100px;
+}
+.speedtest_mbps{
+	width:200px;z-index:10;position:absolute; left:50%; top:69%;font-size:14px;color:#666666;text-align:center;font-family:"Century Gothic";margin-left:-100px;
+}
+.speedtest_text{
+	width:300px;z-index:10;position:absolute; left:50%; top:36%;font-size:21px;color:#666666;text-align:center;font-family:"Century Gothic";margin-left:-125px;
+}
+.speedtest_icon{
+	background: url(./speed_test_graphic.png) no-repeat;z-index:10;width: 26px; height: 21px;
+	position:absolute; left:50%; top:50%;float:left;margin-left:-13px;margin-top:-11px;
+}
+.speedtest_login {
+	z-index:10;font-size:13px; color:#666666;font-family: "Century Gothic";
+	position:absolute; right:12%; top:5%;float:left;cursor:pointer;
+}
+.speedtest_login:hover {
+	color:#00b2ff;font-weight:bold;
+}
+.speedtest_gotoIcon {
+	background: url(./back_login_icon.png) no-repeat;z-index:10;width: 20px; height: 16px;
+	position:absolute; right:8%; top:5%;float:left;
+}
+.x-btn button {
+    text-decoration: none;display: inline-block; border: 1px solid #00b2ff;-moz-outline: 0 none;-webkit-transition-duration: 0.4s;transition-duration: 0.4s;outline: 0 none;font-size: 26px;width: 120px; height: 40px;color: #00b2ff;text-align: center;font-family: "Century Gothic";font-weight: bold;background-color: #ffffff;
+ }
+.x-btn-center {
+    background: none;vertical-align: middle;text-align: center;padding: 0 5px;cursor: pointer;white-space: nowrap;
+ }
+.x-btn button:hover {
+    background-color: #00b2ff;color: white;
+}
+.x-btn-left {
+    width: 3px;height: 21px;background: none;
+}
+.x-btn-right {
+    width: 3px;height: 21px;background: none;
+}
+.x-item-disabled * {
+    color: #666666!important;cursor: default!important;pointer-events: none;
+}

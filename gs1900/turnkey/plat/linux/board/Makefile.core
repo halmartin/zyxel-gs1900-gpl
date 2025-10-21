@@ -1,0 +1,61 @@
+#***********************************************************
+#
+# Copyright (C) 2010 Realtek Semiconductor Corp.
+#
+# Makefile -- Build instructions for switch global setting
+#
+#***********************************************************
+
+#
+# Current directory build
+#
+
+#
+# Define build variables
+#
+
+#
+# Include architecture specific build rules
+#
+
+#
+# Define build flags
+#
+
+#
+# Define build directories
+#
+
+#
+# Define build sources
+#
+BOARD_OBJ_INTF += board/intf/gpio/gpio.o
+BOARD_OBJ_INTF += board/intf/smi/smi.o
+
+BOARD_OBJ_y += board/fiber/fiber_optical.o
+
+BOARD_OBJ_$(CONFIG_SYS_FIBER) += board/fiber/fiber.o
+BOARD_OBJ_$(CONFIG_SYS_FIBER) += board/fiber/fiber_detect.o
+BOARD_OBJ_$(CONFIG_SYS_FIBER_PREFERENCE) += board/fiber/fiber_prefer.o
+BOARD_OBJ_$(CONFIG_SYS_FIBER_TXDISABLE) += board/fiber/fiber_txDis.o
+
+BOARD_OBJ_$(CONFIG_SYS_BUTTON) += board/button/button.o
+BOARD_OBJ_$(CONFIG_SYS_BUTTON_RESET) += board/button/button_reset.o
+
+BOARD_OBJ_$(CONFIG_SYS_LED) += board/led/led.o
+BOARD_OBJ_$(CONFIG_SYS_RESET) += board/reset/reset.o
+BOARD_OBJ_$(CONFIG_SYS_WATCHDOG) += board/watchdog/watchdog.o
+
+BOARD_OBJ_$(CONFIG_SYS_PROTO_LLDP_MED) += board/poe-lldp/lldp.o
+
+BOARD_OBJ_CORE += board/board_core.o board/board_core_export.o board/ski_board.o
+BOARD_OBJ_CORE += board/port/port.o
+
+BOARD_OBJ_CORE += board/fan/fan.o
+
+BOARD_OBJ = $(BOARD_OBJ_CORE) $(BOARD_OBJ_INTF) $(BOARD_OBJ_y)
+
+#
+# Define build targets
+#
+
